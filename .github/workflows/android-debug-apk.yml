@@ -32,6 +32,8 @@ jobs:
 
       - name: آماده‌سازی Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
 
       - name: نصب Android SDK Platform و Build Tools
         run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
