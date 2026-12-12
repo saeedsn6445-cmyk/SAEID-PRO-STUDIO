@@ -1,12 +1,12 @@
 # SAEID PRO STUDIO V10
 
-Persian, right-to-left mobile music workstation project.
+استودیوی موسیقی فارسی، راست‌به‌چپ و موبایل‌محور؛ شامل بیت‌سازی، ضبط و ویرایش چندترک، میکسر، اتوماسیون، خروجی WAV/MIDI و ذخیره/بازیابی پروژه.
 
-## Current source package
-The validated V10 Milestone 11 source archive is intended to be added at the repository root as `SAEID-PRO-STUDIO-V10-MILESTONE-11.zip`. It contains the PWA application, Capacitor Android wrapper configuration, automated tests, and an Android debug APK GitHub Actions workflow.
+## سورس
+سورس کامل نسخه V10 Milestone 11 در آرشیو `source/saeid-pro-studio-v10.tar.gz` نگهداری می‌شود. گردش‌کار GitHub Actions آرشیو را استخراج می‌کند، آزمون‌ها را اجرا می‌کند و APK آزمایشی Android می‌سازد.
 
-## Build status
-The source package passed the available automated checks in the development environment. The Android APK has not yet been built or tested on a physical device. After the source archive is added, run the **Build Android Debug APK** workflow from the Actions tab. The resulting debug APK is for installation/testing and is not a signed production release.
+## ساخت APK
+از زبانه Actions، گردش‌کار **Build Android Debug APK** را اجرا کنید. پس از اجرای موفق، فایل APK در بخش Artifacts همان اجرا قابل دریافت است.
 
-## Device target
-Android 11 / Honor X7. Physical-device validation is still required for microphone recording, touch interaction, audio latency, and offline behavior.
+## دستگاه هدف
+Honor X7 / Android 11. نصب و بررسی واقعی ضبط میکروفون، تأخیر صوتی، لمس و عملکرد آفلاین باید روی دستگاه انجام شود. خروجی Debug برای آزمایش است و نسخه انتشار امضاشده نیست.

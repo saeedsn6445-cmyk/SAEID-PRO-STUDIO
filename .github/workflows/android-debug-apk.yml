@@ -11,15 +11,13 @@ permissions:
 jobs:
   build-debug-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: دریافت سورس پروژه
         uses: actions/checkout@v4
 
-      - name: بازکردن بسته سورس
-        run: |
-          test -f SAEID-PRO-STUDIO-V10-MILESTONE-11.zip
-          unzip -o SAEID-PRO-STUDIO-V10-MILESTONE-11.zip -d .
+      - name: استخراج سورس نسخه ۱۰
+        run: tar -xzf source/saeid-pro-studio-v10.tar.gz
 
       - name: آماده‌سازی Node.js
         uses: actions/setup-node@v4
@@ -41,22 +39,22 @@ jobs:
       - name: نصب وابستگی‌های پروژه
         run: npm install --no-audit --no-fund
 
-      - name: اجرای تست‌های خودکار
+      - name: اجرای آزمون‌های پروژه
         run: npm test
 
-      - name: تولید پروژه بومی Android
+      - name: تولید پروژه بومی Android و همگام‌سازی
         run: npm run cap:add:android
 
       - name: ثبت مجوز میکروفون
         run: node scripts/ensure-android-microphone.mjs
 
-      - name: بررسی پیش‌نیازهای Android
+      - name: بررسی پیش‌نیازهای ساخت
         run: npm run android:doctor
 
       - name: ساخت APK آزمایشی
         run: npm run android:build:debug
 
-      - name: بارگذاری APK خروجی
+      - name: بارگذاری APK
         uses: actions/upload-artifact@v4
         with:
           name: SAEID-PRO-STUDIO-V10-debug-apk
