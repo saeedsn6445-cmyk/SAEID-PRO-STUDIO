@@ -1,0 +1,10 @@
+*** Begin Patch
+*** Update File: index.html
+@@
+ <script src="audio-engine-v10.js"></script>
++<script src="engineering/global-recorder-v1.js"></script>
+@@
+ </script>
++<script src="engineering/global-recorder-ui-v1.js"></script>
+ </body>
+*** End Patch
