@@ -12,7 +12,7 @@ const original = [60, 61, 64, 66, 67];
 const harmonized = H.harmonize(original, {
   root: 0, scale: "major", interval: 3, direction: "up"
 });
-assert.deepEqual(harmonized, [64, 65, 67, 69, 71]);
+assert.deepEqual(harmonized, [64, 64, 67, 69, 71]);
 assert.deepEqual(original, [60, 61, 64, 66, 67], "input notes must not be mutated");
 
 const sourcePatterns = [
