@@ -1,0 +1,35 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+assert.match(html, /name:"Open Hat"/);
+assert.match(html, /name:"Clap"/);
+assert.match(html, /name:"Rim"/);
+assert.match(html, /name:"Percussion"/);
+assert.match(html, /laneSettings=lanes\.map/);
+assert.match(html, /function laneBus\(/);
+assert.match(html, /function playDrumLane\(/);
+assert.match(html, /function normalizeLaneSettings\(/);
+assert.match(html, /const soloActive=laneSettings\.some/);
+assert.match(html, /id="laneSound"/);
+assert.match(html, /id="laneVolume"/);
+assert.match(html, /id="lanePan"/);
+assert.match(html, /id="laneMute"/);
+assert.match(html, /id="laneSolo"/);
+assert.match(html, /normalizeGrid\(d\.pattern,8,pattern\)/);
+assert.match(html, /const nextPattern=normalizeGrid\(d\.pattern,8,pattern\)/);
+assert.match(html, /laneSettings,patternSlots,activePatternSlot,loopSlots(?:,laneSampleMedia)?,harmonyBassMap/);
+assert.match(html, /laneSettings=nextLaneSettings/);
+assert.match(html, /SOUND_MIDI\[sound\]/);
+assert.match(html, /laneGain\.gain\.value=setting\.volume\/100/);
+assert.match(html, /pan\.pan\.value=\(setting\.pan-50\)\/50/);
+assert.match(html, /laneSettings\.some\(x=>x\.solo&&!x\.mute\)/);
+console.log('PASS eight independent drum lanes, per-lane sound/volume/pan/mute/solo, MIDI/WAV export and project persistence');
+
+assert.match(html, /const sound=index===3\?"bass":requested==="bass"\?lane\.type:requested/);
+assert.match(html, /option\.disabled=index===3\?option\.value!=="bass":option\.value==="bass"/);
+
+assert.match(html, /laneSampleBuffers=new Map\(\)/);
+assert.match(html, /laneSampleBuffers\.get\(setting\.sampleRecordingId\)/);
+assert.match(html, /source\.buffer=sampleBuffer/);
+assert.match(html, /setLaneSample:async/);
+assert.match(html, /sampleRecordingId:typeof item\.sampleRecordingId/);

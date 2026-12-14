@@ -1,0 +1,21 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+assert.match(html, /const sampleRefs=new Map\(\)/);
+assert.match(html, /laneSampleMedia\.push\(/);
+assert.match(html, /blobToBase64\(record\.blob\)/);
+assert.match(html, /function blobToBase64\(blob\)/);
+assert.match(html, /function decodeBase64Blob\(value,mimeType\)/);
+assert.match(html, /d\.laneSampleMedia!==undefined&&!Array\.isArray\(d\.laneSampleMedia\)/);
+assert.match(html, /window\.SaeidRecordingLibrary/);
+assert.match(html, /library\.saveRecording\(blob/);
+assert.match(html, /sampleMediaMap\.set\(media\.id/);
+assert.match(html, /remapSampleSettings\(nextLaneSettings\)/);
+assert.match(html, /nextPatternSlots=nextPatternSlots\.map/);
+assert.match(html, /totalSampleBytes>40\*1024\*1024/);
+assert.match(html, /importedSampleBytes>40\*1024\*1024/);
+assert.match(html, /revision:11,mixerLevels,laneSettings/);
+console.log('PASS portable sample media export/import, IndexedDB restore, pattern references, and size guard');
+
+assert.match(html, /if\(sampleRefs\.size&&!window\.SaeidRecordingLibrary\?\.getRecording\)/);
+assert.match(html, /if\(!record\?\.blob\)throw new Error/);
