@@ -50,6 +50,9 @@ footer{text-align:center;color:#68758a;padding:22px;font-size:11px}
 .drum-sample-pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .drum-sample-pad{display:grid;gap:7px;min-width:0;padding:10px;border:1px solid #29364a;border-radius:10px;background:#151e2b}
 .drum-sample-pad select{width:100%;min-width:0}
+.drum-sample-pad label{display:grid;gap:4px;color:var(--muted);font-size:11px}
+.drum-sample-pad input[type=range]{width:100%;accent-color:var(--cyan)}
+.drum-sample-pad label:has(input[type=checkbox]){display:flex;align-items:center;gap:7px}
 .drum-sample-actions{display:flex;gap:6px;flex-wrap:wrap}
 .drum-sample-actions button{flex:1;padding:7px 8px;font-size:11px}
 .drum-sample-note{display:block;margin-top:10px;line-height:1.7}
