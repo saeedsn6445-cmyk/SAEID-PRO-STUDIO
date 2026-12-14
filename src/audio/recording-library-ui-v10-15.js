@@ -104,5 +104,6 @@ import {
 
   window.SaeidRecordingLibrary = { saveRecording, listRecordings, getRecording, updateRecording, deleteRecording };
   window.SaeidRecordingLibraryUI = { refresh: render };
+  $("refreshRecordings")?.addEventListener("click", render);
   render();
 })();
