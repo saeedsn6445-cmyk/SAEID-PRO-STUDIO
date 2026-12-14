@@ -56,11 +56,32 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
         select.append(option);
       }
       select.value = setting.sampleRecordingId || "";
+      const tuneLabel = document.createElement("label");
+      tuneLabel.textContent = "کوک نمونه · " + (Number(setting.sampleTune) || 0) + " نیم‌پرده";
+      const tune = document.createElement("input");
+      tune.type = "range";
+      tune.min = "-12";
+      tune.max = "12";
+      tune.step = "1";
+      tune.value = String(Number(setting.sampleTune) || 0);
+      tune.disabled = !setting.sampleRecordingId;
+      tuneLabel.append(tune);
+      const reverseLabel = document.createElement("label");
+      const reverse = document.createElement("input");
+      reverse.type = "checkbox";
+      reverse.checked = !!setting.sampleReverse;
+      reverse.disabled = !setting.sampleRecordingId;
+      reverseLabel.append(reverse, document.createTextNode(" پخش معکوس"));
       const status = document.createElement("small");
       status.className = "muted";
       status.textContent = setting.sampleRecordingId
         ? (setting.sampleName || "نمونه سفارشی")
         : "سنتز داخلی";
+      tune.oninput = () => {
+        tuneLabel.firstChild.textContent = "کوک نمونه · " + tune.value + " نیم‌پرده";
+        bridge()?.setSampleParams(index, { sampleTune: Number(tune.value) });
+      };
+      reverse.onchange = () => bridge()?.setSampleParams(index, { sampleReverse: reverse.checked });
       select.onchange = async () => {
         try {
           if (!select.value) {
@@ -68,6 +89,8 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
             status.textContent = "سنتز داخلی";
             preview.disabled = true;
             clear.disabled = true;
+            tune.disabled = true;
+            reverse.disabled = true;
             return;
           }
           const record = await getRecording(select.value);
@@ -76,6 +99,8 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
           status.textContent = record.name;
           preview.disabled = false;
           clear.disabled = false;
+          tune.disabled = false;
+          reverse.disabled = false;
         } catch (error) {
           status.textContent = error.message || "بارگذاری نمونه ناموفق بود.";
         }
@@ -103,7 +128,7 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
         await render();
       };
       actions.append(preview, clear);
-      card.append(title, select, actions, status);
+      card.append(title, select, tuneLabel, reverseLabel, actions, status);
       host.append(card);
     }
     const note = document.createElement("small");
