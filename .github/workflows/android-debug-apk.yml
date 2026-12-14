@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,14 +17,24 @@ jobs:
     steps:
       - name: دریافت سورس پروژه
         uses: actions/checkout@v4
-
-      - name: استخراج سورس نسخه ۱۰
-        run: tar -xzf source/saeid-pro-studio-v10.tar.gz
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: آماده‌سازی Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: آزمون موتور هماهنگی چندلاین MIDI
+        run: node --test src/audio/multilane-harmony-engine-v10-14.test.js src/audio/studio-harmony-adapter-v10-14.test.js
+
+      - name: استخراج سورس نسخه ۱۰ در اولین راه‌اندازی
+        run: |
+          if [ ! -f index.html ]; then
+            tar -xzf source/saeid-pro-studio-v10.tar.gz
+          else
+            echo "Tracked studio source found; preserving integrated app files."
+          fi
 
       - name: آماده‌سازی Java
         uses: actions/setup-java@v4

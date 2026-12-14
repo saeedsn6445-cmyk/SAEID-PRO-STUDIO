@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const source = fs.readFileSync('index.html', 'utf8');
+const fn = source.slice(source.indexOf('async function importProjectData'), source.indexOf('$("projectfile").onchange'));
+assert.match(fn, /d\.version!==undefined&&Number\(d\.version\)!==10/);
+assert.match(fn, /d\.tracks\.length>64/);
+assert.match(fn, /normalizeGrid\(d\.pattern,4,pattern\)/);
+assert.match(fn, /normalizeGrid\(d\.notes,8,notes\)/);
+assert.ok(fn.indexOf('await decodeBase64Wav') < fn.indexOf('pattern=nextPattern'), 'audio must decode before project state is committed');
+assert.match(source, /پروژهٔ فعلی حفظ شده است/);
+assert.match(source, /finally\{e\.target\.value=""\}/);
+console.log('PASS project import validation, transactional commit, and input reset');
