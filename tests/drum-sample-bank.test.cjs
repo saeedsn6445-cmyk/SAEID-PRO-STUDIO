@@ -18,7 +18,7 @@ assert.match(html, /function playDrumLane[\s\S]*?sampleBufferForLane\(setting\)/
 assert.match(html, /laneSampleBuffers\.get\(setting\.sampleRecordingId\)/);
 assert.match(html, /await window\.SaeidDrumSampleBankUI\?\.hydrate\?\.\(\)/);
 assert.match(html, /const sampleBuffer=sampleBufferForLane\(setting\)/);
-assert.match(html, /source\.buffer=sampleBuffer/);
+assert.match(html, /SaeidSampleEditorEngine\.start\(source,envelope,sampleBuffer,setting,t,rate\)/);
 assert.match(html, /window\.dispatchEvent\(new Event\("saeid:lanes-changed"\)\)/);
 assert.match(ui, /saveRecording\(file, \{ name: file\.name, category: "ساز" \}\)/);
 assert.match(ui, /getRecording\(setting\.sampleRecordingId\)/);
@@ -31,7 +31,7 @@ console.log('PASS offline drum sample bank, per-lane sample assignment, preview,
 assert.match(html, /sampleTune:projectNumber\(item\.sampleTune,0,-24,24\)/);
 assert.match(html, /sampleReverse:!!item\.sampleReverse/);
 assert.match(html, /function sampleBufferForLane\(/);
-assert.match(html, /source\.playbackRate\.setValueAtTime\(Math\.pow\(2,projectNumber\(setting\.sampleTune,0,-24,24\)\/12\),t\)/);
+assert.match(html, /SaeidSampleEditorEngine\.start\(source,envelope,sampleBuffer,setting,t,rate\)/);
 assert.match(html, /setSampleParams:\(index,patch\)=>/);
 assert.match(ui, /tune\.type = "range"/);
 assert.match(ui, /reverse\.type = "checkbox"/);

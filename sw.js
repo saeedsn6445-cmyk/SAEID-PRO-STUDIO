@@ -1,5 +1,5 @@
-const CACHE = 'saeid-pro-studio-v10-m22';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './audio-engine-v10.js',
+const CACHE = 'saeid-pro-studio-v10-m23';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './audio-engine-v10.js', './sample-editing-engine-v10-23.js',
   './src/audio/multilane-harmony-engine-v10-14.js',
   './src/audio/studio-harmony-adapter-v10-14.js',
   './src/audio/studio-harmony-ui-v10-14.js',
