@@ -66,12 +66,16 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
           if (!select.value) {
             await bridge()?.setLaneSample(index, "", null, "");
             status.textContent = "سنتز داخلی";
+            preview.disabled = true;
+            clear.disabled = true;
             return;
           }
           const record = await getRecording(select.value);
           if (!record?.blob) throw new Error("فایل انتخاب‌شده در کتابخانه پیدا نشد.");
           await bridge()?.setLaneSample(index, record.id, record.blob, record.name);
           status.textContent = record.name;
+          preview.disabled = false;
+          clear.disabled = false;
         } catch (error) {
           status.textContent = error.message || "بارگذاری نمونه ناموفق بود.";
         }
