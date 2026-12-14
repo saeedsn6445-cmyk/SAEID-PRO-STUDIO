@@ -4,7 +4,8 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './a
   './src/audio/studio-harmony-adapter-v10-14.js',
   './src/audio/studio-harmony-ui-v10-14.js',
   './src/audio/recording-library-v10-15.js',
-  './src/audio/recording-library-ui-v10-15.js'
+  './src/audio/recording-library-ui-v10-15.js',
+  './src/audio/loop-launcher-ui-v10-18.js'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
