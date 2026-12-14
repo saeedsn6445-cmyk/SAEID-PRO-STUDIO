@@ -10,7 +10,7 @@ assert.match(html, /function normalizeLoopSlots\(/);
 assert.match(html, /window\.SaeidStudioLoopBridge=/);
 assert.match(html, /source\.loop=true/);
 assert.match(html, /addToTimeline:async\(blob,name\)/);
-assert.match(html, /loopSlots,activePatternSlot,harmonyBassMap/);
+assert.match(html, /activePatternSlot,loopSlots,harmonyBassMap/);
 assert.match(html, /loopSlots=nextLoopSlots/);
 assert.match(html, /src\/audio\/loop-launcher-ui-v10-18\.js/);
 assert.match(ui, /listRecordings/);
