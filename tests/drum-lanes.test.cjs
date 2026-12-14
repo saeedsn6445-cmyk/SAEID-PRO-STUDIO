@@ -17,7 +17,7 @@ assert.match(html, /id="laneMute"/);
 assert.match(html, /id="laneSolo"/);
 assert.match(html, /normalizeGrid\(d\.pattern,8,pattern\)/);
 assert.match(html, /const nextPattern=normalizeGrid\(d\.pattern,8,pattern\)/);
-assert.match(html, /laneSettings,harmonyBassMap/);
+assert.match(html, /laneSettings,patternSlots,activePatternSlot,harmonyBassMap/);
 assert.match(html, /laneSettings=nextLaneSettings/);
 assert.match(html, /SOUND_MIDI\[sound\]/);
 assert.match(html, /laneGain\.gain\.value=setting\.volume\/100/);
