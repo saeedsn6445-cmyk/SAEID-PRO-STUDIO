@@ -1,6 +1,6 @@
 import { mkdir, copyFile, rm } from 'node:fs/promises';
 
-const files = ['index.html', 'audio-engine-v10.js', 'manifest.webmanifest', 'icon.svg', 'sample-editing-engine-v10-23.js'];
+const files = ['index.html', 'audio-engine-v10.js', 'manifest.webmanifest', 'icon.svg', 'sample-editing-engine-v10-23.js', 'vocal-processing-engine-v10-25.js'];
 const audioModules = [
   'multilane-harmony-engine-v10-14.js',
   'studio-harmony-adapter-v10-14.js',

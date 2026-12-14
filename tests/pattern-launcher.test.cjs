@@ -16,7 +16,7 @@ assert.match(html, /slot\.grid=clonePatternGrid\(pattern\)/);
 assert.match(html, /slot\.laneSettings=laneSettings\.map/);
 assert.match(html, /pattern=clonePatternGrid\(slot\.grid\)/);
 assert.match(html, /schemaVersion:6,laneSettings,patternSlots,activePatternSlot,loopSlots/);
-assert.match(html, /revision:11,mixerLevels,laneSettings,patternSlots,activePatternSlot,loopSlots/);
+assert.match(html, /revision:12,mixerLevels,laneSettings,patternSlots,activePatternSlot,loopSlots/);
 assert.match(html, /normalizePatternSlots\(d\.patternSlots\)/);
 assert.match(html, /patternSlots=nextPatternSlots/);
 assert.match(html, /renderPatternPads\(\);renderBeat\(\)/);
