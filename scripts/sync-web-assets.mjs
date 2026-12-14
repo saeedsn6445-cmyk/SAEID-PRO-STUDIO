@@ -1,7 +1,14 @@
 import { mkdir, copyFile, rm } from 'node:fs/promises';
 
 const files = ['index.html', 'audio-engine-v10.js', 'manifest.webmanifest', 'icon.svg'];
+const audioModules = [
+  'multilane-harmony-engine-v10-14.js',
+  'studio-harmony-adapter-v10-14.js',
+  'studio-harmony-ui-v10-14.js'
+];
 await rm('www', { recursive: true, force: true });
 await mkdir('www', { recursive: true });
 for (const file of files) await copyFile(file, `www/${file}`);
-console.log(`Synced ${files.length} web assets into www/`);
+await mkdir('www/src/audio', { recursive: true });
+for (const file of audioModules) await copyFile(`src/audio/${file}`, `www/src/audio/${file}`);
+console.log(`Synced ${files.length} web assets and ${audioModules.length} audio modules into www/`);
