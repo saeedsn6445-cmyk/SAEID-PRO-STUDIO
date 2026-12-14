@@ -30,6 +30,6 @@ assert.match(html, /option\.disabled=index===3\?option\.value!=="bass":option\.v
 
 assert.match(html, /laneSampleBuffers=new Map\(\)/);
 assert.match(html, /laneSampleBuffers\.get\(setting\.sampleRecordingId\)/);
-assert.match(html, /source\.buffer=sampleBuffer/);
+assert.match(html, /SaeidSampleEditorEngine\.start\(source,envelope,sample,setting,t,rate\)/);
 assert.match(html, /setLaneSample:async/);
 assert.match(html, /sampleRecordingId:typeof item\.sampleRecordingId/);
