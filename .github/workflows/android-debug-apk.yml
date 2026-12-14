@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,13 +18,16 @@ jobs:
       - name: دریافت سورس پروژه
         uses: actions/checkout@v4
 
-      - name: استخراج سورس نسخه ۱۰
-        run: tar -xzf source/saeid-pro-studio-v10.tar.gz
-
       - name: آماده‌سازی Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: آزمون موتور هماهنگی چندلاین MIDI
+        run: node --test src/audio/multilane-harmony-engine-v10-14.test.js
+
+      - name: استخراج سورس نسخه ۱۰
+        run: tar -xzf source/saeid-pro-studio-v10.tar.gz
 
       - name: آماده‌سازی Java
         uses: actions/setup-java@v4
