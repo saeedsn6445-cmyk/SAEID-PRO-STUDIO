@@ -16,3 +16,7 @@ assert.match(source, /normalizeLoopSlots\(d\.loopSlots\)/);
 assert.match(source, /normalizePatternSlots\(d\.patternSlots\)/);
 assert.match(source, /harmonyBassMap=nextHarmonyBassMap/);
 console.log('PASS portable project audio, mixer, automation, and quick-recovery persistence');
+
+assert.match(source, /sampleRecordingId:typeof item\.sampleRecordingId==="string"/);
+assert.match(source, /sampleName:typeof item\.sampleName==="string"/);
+assert.match(source, /laneSettings,patternSlots,activePatternSlot,loopSlots,harmonyBassMap,harmonyState/);
