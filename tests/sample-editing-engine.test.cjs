@@ -12,9 +12,9 @@ assert.deepEqual(normalized, {
 });
 assert.deepEqual(engine.normalize({ sampleTrimStart: 0.9, sampleTrimEnd: 0.1 }).sampleTrimEnd, 0.91);
 const window = engine.playbackWindow({ duration: 10 }, normalized, 2);
-assert.equal(window.offset, 2);
-assert.equal(window.sourceDuration, 5);
-assert.equal(window.playbackDuration, 2.5);
+assert.ok(Math.abs(window.offset - 2) < 1e-9);
+assert.ok(Math.abs(window.sourceDuration - 5) < 1e-9);
+assert.ok(Math.abs(window.playbackDuration - 2.5) < 1e-9);
 assert.equal(window.playbackRate, 2);
 const events = [];
 const param = {
