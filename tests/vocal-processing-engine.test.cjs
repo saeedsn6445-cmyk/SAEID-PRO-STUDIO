@@ -14,7 +14,7 @@ assert.equal(result.nodes.length,5);
 assert.equal(source.edges[0],result.nodes[0]);
 assert.equal(result.nodes[4].edges[0],destination);
 assert.equal(result.nodes[0].frequency.value,95);
-assert.equal(result.nodes[3].gain.value,-7.2);
+assert.ok(Math.abs(result.nodes[3].gain.value+7.2)<1e-9);
 assert.equal(result.nodes[4].ratio.value,5.5);
 const bypassSource=makeNode(),bypassDestination=makeNode();
 const bypass=engine.connect(context,bypassSource,bypassDestination,{enabled:false});
