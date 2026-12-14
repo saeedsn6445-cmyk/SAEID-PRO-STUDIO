@@ -23,3 +23,5 @@ assert.match(html, /SaeidStudioRecordingBridge/);
 assert.match(html, /SaeidRecordingLibrary\?\.saveRecording/);
 assert.match(sync, /recording-library-v10-15\.js/);
 assert.match(sw, /recording-library-ui-v10-15\.js/);
+assert.match(sync, /loop-launcher-ui-v10-18\.js/);
+assert.match(sw, /loop-launcher-ui-v10-18\.js/);
