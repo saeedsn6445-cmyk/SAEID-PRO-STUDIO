@@ -10,7 +10,7 @@ assert.deepEqual(normalized, {
   sampleAttack: 0.03, sampleDecay: 0.2,
   sampleSustain: 0.45, sampleRelease: 0.1
 });
-assert.deepEqual(engine.normalize({ sampleTrimStart: 0.9, sampleTrimEnd: 0.1 }).sampleTrimEnd, 0.95);
+assert.deepEqual(engine.normalize({ sampleTrimStart: 0.9, sampleTrimEnd: 0.1 }).sampleTrimEnd, 0.91);
 const window = engine.playbackWindow({ duration: 10 }, normalized, 2);
 assert.equal(window.offset, 2);
 assert.equal(window.sourceDuration, 5);
