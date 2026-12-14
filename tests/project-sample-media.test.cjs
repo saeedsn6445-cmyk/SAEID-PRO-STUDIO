@@ -16,3 +16,6 @@ assert.match(html, /totalSampleBytes>40\*1024\*1024/);
 assert.match(html, /importedSampleBytes>40\*1024\*1024/);
 assert.match(html, /revision:11,mixerLevels,laneSettings/);
 console.log('PASS portable sample media export/import, IndexedDB restore, pattern references, and size guard');
+
+assert.match(html, /if\(sampleRefs\.size&&!window\.SaeidRecordingLibrary\?\.getRecording\)/);
+assert.match(html, /if\(!record\?\.blob\)throw new Error/);
