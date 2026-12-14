@@ -24,6 +24,9 @@ assert.match(source, /laneSettings,patternSlots,activePatternSlot,loopSlots(?:,l
 assert.match(source, /sampleTune:projectNumber\(item\.sampleTune,0,-24,24\)/);
 assert.match(source, /sampleReverse:!!item\.sampleReverse/);
 
-assert.match(source, /laneSampleMedia/);\nassert.match(source, /vocalFx:window\\.SaeidVocalProcessingEngine\\.normalize\\(t\\.vocalFx\\)/);\nassert.match(source, /vocalFx:window\\.SaeidVocalProcessingEngine\\.normalize\\(t\\.vocalFx\\)\\)}/);
+assert.match(source, /laneSampleMedia/);
+assert.ok(source.includes("vocalFx:window.SaeidVocalProcessingEngine.normalize(t.vocalFx)"));
+assert.ok(source.includes("connectTrackVocalFx(offline,src,g,tr)"));
+assert.ok(source.includes("connectTrackVocalFx(c,src,gain,tr)"));
 assert.match(source, /sampleMediaMap/);
 assert.match(source, /remapSampleSettings/);
