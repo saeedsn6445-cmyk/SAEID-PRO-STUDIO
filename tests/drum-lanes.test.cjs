@@ -27,3 +27,9 @@ console.log('PASS eight independent drum lanes, per-lane sound/volume/pan/mute/s
 
 assert.match(html, /const sound=index===3\?"bass":requested==="bass"\?lane\.type:requested/);
 assert.match(html, /option\.disabled=index===3\?option\.value!=="bass":option\.value==="bass"/);
+
+assert.match(html, /laneSampleBuffers=new Map\(\)/);
+assert.match(html, /laneSampleBuffers\.get\(setting\.sampleRecordingId\)/);
+assert.match(html, /source\.buffer=sampleBuffer/);
+assert.match(html, /setLaneSample:async/);
+assert.match(html, /sampleRecordingId:typeof item\.sampleRecordingId/);
