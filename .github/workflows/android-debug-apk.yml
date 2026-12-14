@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-debug-apk:
@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: دریافت سورس پروژه
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: آماده‌سازی Node.js
         uses: actions/setup-node@v4
@@ -28,6 +30,22 @@ jobs:
 
       - name: استخراج سورس نسخه ۱۰
         run: tar -xzf source/saeid-pro-studio-v10.tar.gz
+
+      - name: ثبت سورس استخراج‌شده در شاخه پروژه
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import extracted V10 app source for integration"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${HEAD_BRANCH}"
+          else
+            echo "No extracted source changes to publish."
+          fi
 
       - name: آماده‌سازی Java
         uses: actions/setup-java@v4
