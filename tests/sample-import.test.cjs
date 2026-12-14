@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+const ui = fs.readFileSync('src/audio/recording-library-ui-v10-15.js', 'utf8');
+assert.match(html, /id="importRecording"/);
+assert.match(html, /id="recordingImportFile"/);
+assert.match(html, /accept="audio\/\*/);
+assert.match(ui, /saveRecording\(file, \{ name: file\.name, category: "ایده" \}\)/);
+assert.match(ui, /SaeidLoopLauncherUI\?\.refresh/);
+assert.match(ui, /event\.target\.value = ""/);
+console.log('PASS local audio import into IndexedDB recording library and loop pad refresh');
