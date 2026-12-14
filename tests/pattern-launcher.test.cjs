@@ -6,7 +6,7 @@ assert.match(html, /id="patternPads"/);
 assert.match(html, /id="patternName"/);
 assert.match(html, /id="savePatternSlot"/);
 assert.match(html, /id="clearPatternSlot"/);
-assert.match(html, /activePatternSlot=0,patternSlots=Array\.from\(\{length:8\}/);
+assert.match(html, /activePatternSlot=0,pendingPatternSlot=null,patternSlots=Array\.from\(\{length:8\}/);
 assert.match(html, /function normalizePatternSlots\(/);
 assert.match(html, /function renderPatternPads\(/);
 assert.match(html, /function savePatternSlot\(/);
