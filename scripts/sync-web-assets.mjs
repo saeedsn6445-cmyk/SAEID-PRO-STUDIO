@@ -4,7 +4,9 @@ const files = ['index.html', 'audio-engine-v10.js', 'manifest.webmanifest', 'ico
 const audioModules = [
   'multilane-harmony-engine-v10-14.js',
   'studio-harmony-adapter-v10-14.js',
-  'studio-harmony-ui-v10-14.js'
+  'studio-harmony-ui-v10-14.js',
+  'recording-library-v10-15.js',
+  'recording-library-ui-v10-15.js'
 ];
 await rm('www', { recursive: true, force: true });
 await mkdir('www', { recursive: true });

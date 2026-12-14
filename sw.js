@@ -1,8 +1,10 @@
-const CACHE = 'saeid-pro-studio-v10-m14';
+const CACHE = 'saeid-pro-studio-v10-m15';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './audio-engine-v10.js',
   './src/audio/multilane-harmony-engine-v10-14.js',
   './src/audio/studio-harmony-adapter-v10-14.js',
-  './src/audio/studio-harmony-ui-v10-14.js'
+  './src/audio/studio-harmony-ui-v10-14.js',
+  './src/audio/recording-library-v10-15.js',
+  './src/audio/recording-library-ui-v10-15.js'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
