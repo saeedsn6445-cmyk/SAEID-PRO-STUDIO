@@ -8,7 +8,7 @@ assert.match(source, /automation,loopBars/);
 assert.match(source, /const nextMixer=\{\.\.\.mixerLevels\}/);
 assert.match(source, /mixerLevels=nextMixer/);
 assert.match(source, /schemaVersion:6/);
-assert.match(source, /laneSettings,patternSlots,activePatternSlot,loopSlots,harmonyBassMap,harmonyState/);
+assert.match(source, /laneSettings,patternSlots,activePatternSlot,loopSlots(?:,laneSampleMedia)?,harmonyBassMap,harmonyState/);
 assert.match(source, /laneSettings=nextLaneSettings/);
 assert.match(source, /patternSlots=nextPatternSlots/);
 assert.match(source, /loopSlots=nextLoopSlots/);
@@ -19,7 +19,7 @@ console.log('PASS portable project audio, mixer, automation, and quick-recovery 
 
 assert.match(source, /sampleRecordingId:typeof item\.sampleRecordingId==="string"/);
 assert.match(source, /sampleName:typeof item\.sampleName==="string"/);
-assert.match(source, /laneSettings,patternSlots,activePatternSlot,loopSlots,harmonyBassMap,harmonyState/);
+assert.match(source, /laneSettings,patternSlots,activePatternSlot,loopSlots(?:,laneSampleMedia)?,harmonyBassMap,harmonyState/);
 
 assert.match(source, /sampleTune:projectNumber\(item\.sampleTune,0,-24,24\)/);
 assert.match(source, /sampleReverse:!!item\.sampleReverse/);
