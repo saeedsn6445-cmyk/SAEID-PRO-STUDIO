@@ -80,10 +80,10 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
       const editControls = [
         ["sampleTrimStart", "شروع برش", 0, 950, 1, (Number(setting.sampleTrimStart) || 0) * 1000, v => v / 1000, "‰"],
         ["sampleTrimEnd", "پایان برش", 50, 1000, 1, (setting.sampleTrimEnd ?? 1) * 1000, v => v / 1000, "‰"],
-        ["sampleAttack", "Attack", 0, 1000, 5, (Number(setting.sampleAttack) || 0.005) * 1000, v => v / 1000, " ms"],
-        ["sampleDecay", "Decay", 0, 2000, 10, (Number(setting.sampleDecay) || 0.08) * 1000, v => v / 1000, " ms"],
+        ["sampleAttack", "Attack", 0, 1000, 5, (setting.sampleAttack ?? 0.005) * 1000, v => v / 1000, " ms"],
+        ["sampleDecay", "Decay", 0, 2000, 10, (setting.sampleDecay ?? 0.08) * 1000, v => v / 1000, " ms"],
         ["sampleSustain", "Sustain", 0, 100, 1, (setting.sampleSustain ?? 0.8) * 100, v => v / 100, "%"],
-        ["sampleRelease", "Release", 0, 2000, 10, (Number(setting.sampleRelease) || 0.08) * 1000, v => v / 1000, " ms"]
+        ["sampleRelease", "Release", 0, 2000, 10, (setting.sampleRelease ?? 0.08) * 1000, v => v / 1000, " ms"]
       ];
       for (const [key, caption, min, max, step, initial, convert, unit] of editControls) {
         const label = document.createElement("label");
