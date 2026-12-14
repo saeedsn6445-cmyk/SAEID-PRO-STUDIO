@@ -72,6 +72,39 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
       reverse.checked = !!setting.sampleReverse;
       reverse.disabled = !setting.sampleRecordingId;
       reverseLabel.append(reverse, document.createTextNode(" پخش معکوس"));
+      const editor = document.createElement("details");
+      editor.className = "drum-sample-editor";
+      const editorSummary = document.createElement("summary");
+      editorSummary.textContent = "ویرایشگر پیشرفته · برش و پاکت صدا";
+      editor.append(editorSummary);
+      const editControls = [
+        ["sampleTrimStart", "شروع برش", 0, 950, 1, (Number(setting.sampleTrimStart) || 0) * 1000, v => v / 1000, "‰"],
+        ["sampleTrimEnd", "پایان برش", 50, 1000, 1, (setting.sampleTrimEnd ?? 1) * 1000, v => v / 1000, "‰"],
+        ["sampleAttack", "Attack", 0, 1000, 5, (Number(setting.sampleAttack) || 0.005) * 1000, v => v / 1000, " ms"],
+        ["sampleDecay", "Decay", 0, 2000, 10, (Number(setting.sampleDecay) || 0.08) * 1000, v => v / 1000, " ms"],
+        ["sampleSustain", "Sustain", 0, 100, 1, (setting.sampleSustain ?? 0.8) * 100, v => v / 100, "%"],
+        ["sampleRelease", "Release", 0, 2000, 10, (Number(setting.sampleRelease) || 0.08) * 1000, v => v / 1000, " ms"]
+      ];
+      for (const [key, caption, min, max, step, initial, convert, unit] of editControls) {
+        const label = document.createElement("label");
+        label.className = "sample-edit-control";
+        const value = document.createElement("span");
+        value.textContent = caption + " · " + Math.round(initial) + unit;
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = String(min);
+        slider.max = String(max);
+        slider.step = String(step);
+        slider.value = String(Math.max(min, Math.min(max, Math.round(initial))));
+        slider.disabled = !setting.sampleRecordingId;
+        slider.oninput = () => {
+          value.textContent = caption + " · " + Math.round(Number(slider.value)) + unit;
+          const patch = { [key]: convert(Number(slider.value)) };
+          bridge()?.setSampleParams(index, patch);
+        };
+        label.append(value, slider);
+        editor.append(label);
+      }
       const status = document.createElement("small");
       status.className = "muted";
       status.textContent = setting.sampleRecordingId
@@ -128,7 +161,7 @@ import { listRecordings, getRecording, saveRecording } from "./recording-library
         await render();
       };
       actions.append(preview, clear);
-      card.append(title, select, tuneLabel, reverseLabel, actions, status);
+      card.append(title, select, tuneLabel, reverseLabel, editor, actions, status);
       host.append(card);
     }
     const note = document.createElement("small");
