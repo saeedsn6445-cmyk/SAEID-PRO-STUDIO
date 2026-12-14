@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const source = fs.readFileSync('index.html', 'utf8');
-assert.match(source, /revision:10,mixerLevels/);
+assert.match(source, /revision:11,mixerLevels/);
 assert.match(source, /tracks:tracks\.filter\(t=>t\.buffer\)/);
 assert.match(source, /bufferToWavBase64\(t\.buffer\)/);
 assert.match(source, /automation,loopBars/);
@@ -23,3 +23,7 @@ assert.match(source, /laneSettings,patternSlots,activePatternSlot,loopSlots,harm
 
 assert.match(source, /sampleTune:projectNumber\(item\.sampleTune,0,-24,24\)/);
 assert.match(source, /sampleReverse:!!item\.sampleReverse/);
+
+assert.match(source, /laneSampleMedia/);
+assert.match(source, /sampleMediaMap/);
+assert.match(source, /remapSampleSettings/);
