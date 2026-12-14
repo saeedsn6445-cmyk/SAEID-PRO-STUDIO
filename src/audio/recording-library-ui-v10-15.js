@@ -87,6 +87,9 @@ import {
         remove.textContent = "حذف";
         remove.onclick = async () => {
           if (currentAudio) currentAudio.pause();
+          if (currentUrl) URL.revokeObjectURL(currentUrl);
+          currentAudio = null;
+          currentUrl = null;
           await deleteRecording(item.id);
           await render();
         };
