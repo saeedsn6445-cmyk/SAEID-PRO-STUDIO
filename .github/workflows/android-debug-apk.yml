@@ -8,7 +8,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-debug-apk:
@@ -26,7 +26,7 @@ jobs:
           node-version: 22
 
       - name: آزمون موتور هماهنگی چندلاین MIDI
-        run: node --test src/audio/multilane-harmony-engine-v10-14.test.js
+        run: node --test src/audio/multilane-harmony-engine-v10-14.test.js src/audio/studio-harmony-adapter-v10-14.test.js
 
       - name: استخراج سورس نسخه ۱۰ در اولین راه‌اندازی
         run: |
@@ -34,22 +34,6 @@ jobs:
             tar -xzf source/saeid-pro-studio-v10.tar.gz
           else
             echo "Tracked studio source found; preserving integrated app files."
-          fi
-
-      - name: ثبت سورس استخراج‌شده در شاخه پروژه
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          HEAD_BRANCH: ${{ github.head_ref }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Import extracted V10 app source for integration"
-            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${HEAD_BRANCH}"
-          else
-            echo "No extracted source changes to publish."
           fi
 
       - name: آماده‌سازی Java
