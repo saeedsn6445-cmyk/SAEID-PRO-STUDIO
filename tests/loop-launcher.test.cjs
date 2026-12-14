@@ -14,7 +14,7 @@ assert.match(html, /activePatternSlot,loopSlots,harmonyBassMap/);
 assert.match(html, /loopSlots=nextLoopSlots/);
 assert.match(html, /src\/audio\/loop-launcher-ui-v10-18\.js/);
 assert.match(ui, /listRecordings/);
-assert.match(ui, /getRecording\(slot\.recordingId\)/);
+assert.match(ui, /getRecording\(slot\.recordingId\)/);\nassert.match(ui, /slot\.recordingId = select\.value/);
 assert.match(ui, /bridge\(\)\?\.play\(record\.blob,\s*index\)/);
 assert.match(ui, /bridge\(\)\?\.addToTimeline\(record\.blob,\s*record\.name\)/);
 console.log('PASS eight-pad audio loop launcher, recording library assignment, repeat playback and timeline insertion');
