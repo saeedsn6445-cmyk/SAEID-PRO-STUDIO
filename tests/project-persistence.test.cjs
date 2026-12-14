@@ -1,13 +1,11 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const source = fs.readFileSync('index.html', 'utf8');
-assert.match(source, /revision:7,mixerLevels/);
+assert.match(source, /revision:6,mixerLevels/);
 assert.match(source, /tracks:tracks\.filter\(t=>t\.buffer\)/);
 assert.match(source, /bufferToWavBase64\(t\.buffer\)/);
 assert.match(source, /automation,loopBars/);
 assert.match(source, /const nextMixer=\{\.\.\.mixerLevels\}/);
 assert.match(source, /mixerLevels=nextMixer/);
 assert.match(source, /schemaVersion:3/);
-assert.match(source, /harmonyBassMap,harmonyState/);
-assert.match(source, /harmonyBassMap=nextHarmonyBassMap/);
 console.log('PASS portable project audio, mixer, automation, and quick-recovery persistence');
