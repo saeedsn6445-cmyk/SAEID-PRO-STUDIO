@@ -24,3 +24,6 @@ assert.match(html, /laneGain\.gain\.value=setting\.volume\/100/);
 assert.match(html, /pan\.pan\.value=\(setting\.pan-50\)\/50/);
 assert.match(html, /laneSettings\.some\(x=>x\.solo&&!x\.mute\)/);
 console.log('PASS eight independent drum lanes, per-lane sound/volume/pan/mute/solo, MIDI/WAV export and project persistence');
+
+assert.match(html, /const sound=index===3\?"bass":requested==="bass"\?lane\.type:requested/);
+assert.match(html, /option\.disabled=index===3\?option\.value!=="bass":option\.value==="bass"/);
