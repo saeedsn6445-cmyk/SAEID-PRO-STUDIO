@@ -47,8 +47,12 @@ import { listRecordings, getRecording } from "./recording-library-v10-15.js";
       select.value = slot.recordingId || "";
       select.onchange = () => {
         const item = recordings.find(x => x.id === select.value);
-        bridge()?.setSlot(index, select.value, item?.name || ("Loop " + (index + 1)));
-        title.textContent = item?.name || ("Loop " + (index + 1));
+        slot.recordingId = select.value;
+        slot.name = item?.name || ("Loop " + (index + 1));
+        bridge()?.setSlot(index, slot.recordingId, slot.name);
+        title.textContent = slot.name;
+        play.disabled = !slot.recordingId;
+        add.disabled = !slot.recordingId;
         stopPad(index, play);
       };
       const actions = document.createElement("div");
