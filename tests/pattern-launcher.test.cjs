@@ -21,3 +21,11 @@ assert.match(html, /normalizePatternSlots\(d\.patternSlots\)/);
 assert.match(html, /patternSlots=nextPatternSlots/);
 assert.match(html, /renderPatternPads\(\);renderBeat\(\)/);
 console.log('PASS eight-slot pattern launcher, per-slot lane snapshots, and quick/project persistence');
+
+assert.match(html, /pendingPatternSlot=null/);
+assert.match(html, /if\(playing\)\{pendingPatternSlot=index/);
+assert.match(html, /current%16===0\)\{const queued=pendingPatternSlot/);
+assert.match(html, /applyPatternSlot\(queued\)/);
+assert.match(html, /pattern-pad\.queued/);
+assert.match(html, /function stop\(\)\{playing=false;pendingPatternSlot=null/);
+console.log('PASS pattern launch requests are quantized to the next bar during playback');
