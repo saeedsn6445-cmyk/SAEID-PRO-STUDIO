@@ -25,3 +25,11 @@ assert.match(ui, /bridge\(\)\?\.previewLaneSample/);
 assert.match(sync, /drum-sample-bank-ui-v10-20\.js/);
 assert.match(sw, /drum-sample-bank-ui-v10-20\.js/);
 console.log('PASS offline drum sample bank, per-lane sample assignment, preview, live playback, WAV render, and Android/offline packaging');
+
+assert.match(html, /sampleTune:projectNumber\(item\.sampleTune,0,-24,24\)/);
+assert.match(html, /sampleReverse:!!item\.sampleReverse/);
+assert.match(html, /function sampleBufferForLane\(/);
+assert.match(html, /source\.playbackRate\.setValueAtTime\(Math\.pow\(2,projectNumber\(setting\.sampleTune,0,-24,24\)\/12\),t\)/);
+assert.match(html, /setSampleParams:\(index,patch\)=>/);
+assert.match(ui, /tune\.type = "range"/);
+assert.match(ui, /reverse\.type = "checkbox"/);
