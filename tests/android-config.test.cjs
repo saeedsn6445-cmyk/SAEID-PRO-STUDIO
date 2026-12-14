@@ -1,0 +1,20 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+const cap = JSON.parse(fs.readFileSync('capacitor.config.json', 'utf8'));
+assert.equal(pkg.version, '10.10.0');
+assert.equal(manifest.version, pkg.version);
+assert.equal(cap.appId, 'com.saeed.prostudio');
+assert.equal(cap.webDir, 'www');
+assert.ok(pkg.dependencies['@capacitor/android'].startsWith('^8.'));
+assert.ok(pkg.scripts['android:doctor']);
+assert.ok(fs.existsSync('scripts/android-doctor.mjs'));
+const sw = fs.readFileSync('sw.js', 'utf8');
+assert.match(sw, /saeid-pro-studio-v10-m10/);
+console.log('PASS Android packaging metadata, version alignment, and doctor script');
+
+assert.ok(fs.existsSync('scripts/ensure-android-microphone.mjs'));
+const workflow = fs.readFileSync('.github/workflows/android-debug-apk.yml', 'utf8');
+assert.match(workflow, /ensure-android-microphone\.mjs/);
+console.log('PASS Android microphone permission build step');
