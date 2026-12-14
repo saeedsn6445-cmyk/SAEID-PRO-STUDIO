@@ -18,8 +18,8 @@ assert.match(sw, /studio-harmony-adapter-v10-14\.js/);
 console.log('PASS V10.14 harmony UI, live playback, MIDI/WAV export, project persistence, and offline asset wiring');
 
 assert.match(html, /id="recordingLibrary"/);
-assert.match(html, /recording-library-ui-v10-15\\.js/);
+assert.match(html, /recording-library-ui-v10-15\.js/);
 assert.match(html, /SaeidStudioRecordingBridge/);
-assert.match(html, /SaeidRecordingLibrary\\?\.saveRecording/);
-assert.match(sync, /recording-library-v10-15\\.js/);
-assert.match(sw, /recording-library-ui-v10-15\\.js/);
+assert.match(html, /SaeidRecordingLibrary\?\.saveRecording/);
+assert.match(sync, /recording-library-v10-15\.js/);
+assert.match(sw, /recording-library-ui-v10-15\.js/);
