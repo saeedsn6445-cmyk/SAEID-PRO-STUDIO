@@ -108,5 +108,21 @@ import {
   window.SaeidRecordingLibrary = { saveRecording, listRecordings, getRecording, updateRecording, deleteRecording };
   window.SaeidRecordingLibraryUI = { refresh: render };
   $("refreshRecordings")?.addEventListener("click", render);
+  $("importRecording")?.addEventListener("click", () => $("recordingImportFile")?.click());
+  $("recordingImportFile")?.addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const status = $("recordingImportStatus");
+    try {
+      const saved = await saveRecording(file, { name: file.name, category: "ایده" });
+      if (status) status.textContent = "وارد شد: " + saved.name;
+      await render();
+      window.SaeidLoopLauncherUI?.refresh?.();
+    } catch (error) {
+      if (status) status.textContent = error.message || "واردکردن فایل صوتی ناموفق بود.";
+    } finally {
+      event.target.value = "";
+    }
+  });
   render();
 })();
