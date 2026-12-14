@@ -195,7 +195,102 @@ function applyClipFade(gainNode,startTime,duration,level=1){
 }
 async function playTrack(tr){if(!tr.buffer||tr.mute||(tracks.some(t=>t.solo)&&!tr.solo))return;const c=audio(),src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner();src.buffer=tr.buffer;gain.gain.value=tr.gain??1;pan.pan.value=tr.pan||0;src.connect(gain);gain.connect(pan);pan.connect(audioGain||dryGain);const a=Math.max(0,tr.trimStart||0),end=Math.min(tr.duration??tr.buffer.duration,tr.trimEnd??tr.buffer.duration),duration=Math.max(0,end-a);if(duration>0){applyClipFade(gain,c.currentTime,duration,tr.gain??1);previewAudio.push(src);src.onended=()=>{previewAudio=previewAudio.filter(x=>x!==src)};src.start(c.currentTime,a,duration)}}
 function scheduleAudioTracks(t0,elapsed=0){activeAudio=[];const anySolo=tracks.some(t=>t.solo);tracks.forEach((tr,i)=>{if(!tr.buffer||tr.mute||(anySolo&&!tr.solo))return;const c=audio(),src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner();src.buffer=tr.buffer;gain.gain.value=tr.gain??1;pan.pan.value=tr.pan||0;src.connect(gain);gain.connect(pan);pan.connect(audioGain||dryGain);const trimStart=Math.max(0,tr.trimStart||0),trimEnd=Math.min(tr.duration??tr.buffer.duration,tr.trimEnd??tr.buffer.duration),clipDuration=Math.max(0,trimEnd-trimStart),clipStart=Math.max(0,tr.start||0),clipEnd=clipStart+clipDuration;if(clipDuration<=0||elapsed>=clipEnd)return;const passed=Math.max(0,elapsed-clipStart),offset=trimStart+passed,remaining=clipDuration-passed,delay=Math.max(0,clipStart-elapsed);if(remaining>0){applyClipFade(gain,t0+delay,remaining,tr.gain??1);activeAudio[i]={gain,pan,src,trackIndex:i};src.onended=()=>{if(activeAudio[i]?.src===src)activeAudio[i]=null};src.start(t0+delay,offset,remaining)}})}
-$("record").onclick=async()=>{if(recording){mediaRecorder.stop();recording=false;$("record").textContent="● ضبط";$("record").classList.remove("active");return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=async()=>{const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||"audio/webm"});const recordingName="ضبط "+trackSeq;try{await window.SaeidRecordingLibrary?.saveRecording(blob,{name:recordingName,category:"ایده"})}catch(err){$("engineStatus").textContent="ضبط به ترک افزوده شد؛ ذخیره در کتابخانه ناموفق بود"}await addAudioFile(blob,recordingName);window.SaeidRecordingLibraryUI?.refresh();stream.getTracks().forEach(t=>t.stop());$("engineStatus").textContent="ضبط ذخیره شد و به کتابخانه و ترک‌ها اضافه شد"};mediaRecorder.start();recording=true;$("record").textContent="■ پایان ضبط";$("record").classList.add("active")}catch(e){alert("دسترسی میکروفون ممکن نشد. صفحه را با HTTPS باز کن و اجازه میکروفون بده.")}};
+async function refreshRecordingInputs(){
+  const select=$("recordingInput");
+  if(!select||!navigator.mediaDevices?.enumerateDevices)return;
+  const previous=select.value;
+  try{
+    const devices=await navigator.mediaDevices.enumerateDevices();
+    const inputs=devices.filter(device=>device.kind==="audioinput");
+    select.replaceChildren();
+    const fallback=document.createElement("option");fallback.value="";fallback.textContent="ورودی پیش‌فرض دستگاه";select.append(fallback);
+    inputs.forEach((device,index)=>{const option=document.createElement("option");option.value=device.deviceId;option.textContent=device.label||("میکروفون "+(index+1));select.append(option)});
+    if(inputs.some(device=>device.deviceId===previous))select.value=previous;
+    $("recordingConsoleStatus").textContent=inputs.length+" ورودی میکروفون شناسایی شد.";
+  }catch(error){$("recordingConsoleStatus").textContent=error.message||"فهرست ورودی‌ها در دسترس نیست."}
+}
+let recordingStarting=false,recordingCancelRequested=false,recordingStream=null,monitorSource=null,monitorGain=null;
+function cleanupRecordingInput(){
+  try{monitorSource?.disconnect()}catch(_){}
+  try{monitorGain?.disconnect()}catch(_){}
+  monitorSource=null;monitorGain=null;
+  recordingStream?.getTracks?.().forEach(track=>track.stop());
+  recordingStream=null;
+}
+function recordingCountInClick(accent){
+  const c=audio();
+  tone(accent?1320:880,c.currentTime,.045,accent?.075:.045,"square");
+}
+async function runRecordingCountIn(bars){
+  const beats=bars*4,interval=60000/(Number($("bpm").value)||150);
+  for(let beat=0;beat<beats;beat++){
+    if(recordingCancelRequested)return false;
+    $("recordingConsoleStatus").textContent="شمارش قبل ضبط · "+(Math.floor(beat/4)+1)+" میزان · ضرب "+(beat%4+1);
+    recordingCountInClick(beat%4===0);
+    await new Promise(resolve=>setTimeout(resolve,interval));
+  }
+  return !recordingCancelRequested;
+}
+$("refreshRecordingInputs")?.addEventListener("click",refreshRecordingInputs);
+navigator.mediaDevices?.addEventListener?.("devicechange",refreshRecordingInputs);
+refreshRecordingInputs();
+$("record").onclick=async()=>{
+  if(recordingStarting){recordingCancelRequested=true;$("recordingConsoleStatus").textContent="درخواست لغو شروع ضبط…";return}
+  if(recording){
+    if(mediaRecorder?.state==="recording")mediaRecorder.stop();
+    recording=false;$("record").textContent="● ضبط";$("record").classList.remove("active");
+    return;
+  }
+  recordingStarting=true;recordingCancelRequested=false;
+  $("record").textContent="آماده‌سازی…";
+  try{
+    const mode=$("recordingMode")?.value||"raw";
+    const audioConstraints={channelCount:1,sampleRate:48000,echoCancellation:mode==="processed",noiseSuppression:mode==="processed",autoGainControl:mode==="processed"};
+    const deviceId=$("recordingInput")?.value;
+    if(deviceId)audioConstraints.deviceId={exact:deviceId};
+    const stream=await navigator.mediaDevices.getUserMedia({audio:audioConstraints});
+    recordingStream=stream;
+    if($("recordingMonitor")?.checked){
+      const context=audio();
+      monitorSource=context.createMediaStreamSource(stream);
+      monitorGain=context.createGain();monitorGain.gain.value=.35;
+      monitorSource.connect(monitorGain);monitorGain.connect(context.destination);
+    }
+    await refreshRecordingInputs();
+    const bars=Number($("recordingCountIn")?.value)||0;
+    if(bars&&!await runRecordingCountIn(bars))throw new Error("شروع ضبط لغو شد.");
+    if(recordingCancelRequested)throw new Error("شروع ضبط لغو شد.");
+    recordChunks=[];
+    const candidates=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4","audio/webm"];
+    const mimeType=candidates.find(type=>MediaRecorder.isTypeSupported?.(type));
+    const options={audioBitsPerSecond:Number($("recordingBitrate")?.value)||192000};
+    if(mimeType)options.mimeType=mimeType;
+    mediaRecorder=new MediaRecorder(stream,options);
+    mediaRecorder.ondataavailable=event=>{if(event.data?.size)recordChunks.push(event.data)};
+    mediaRecorder.onstop=async()=>{
+      const blob=new Blob(recordChunks,{type:mediaRecorder?.mimeType||"audio/webm"});
+      const recordingName="ضبط "+trackSeq++;
+      try{
+        if(blob.size){
+          try{await window.SaeidRecordingLibrary?.saveRecording(blob,{name:recordingName,category:"ایده"})}
+          catch(error){$("engineStatus").textContent="ضبط آماده است؛ ذخیره در کتابخانه ناموفق بود"}
+          await addAudioFile(blob,recordingName);
+          await window.SaeidRecordingLibraryUI?.refresh?.();
+          $("engineStatus").textContent="ضبط ذخیره شد و به کتابخانه و ترک‌ها اضافه شد";
+        }else $("engineStatus").textContent="فایل ضبط خالی بود؛ دوباره امتحان کن";
+      }catch(error){$("engineStatus").textContent=error.message||"ذخیره ضبط ناموفق بود"}
+      finally{cleanupRecordingInput();recordChunks=[];$("recordingConsoleStatus").textContent="ضبط پایان یافت · آماده ضبط بعدی";}
+    };
+    mediaRecorder.start(250);
+    recording=true;
+    $("record").textContent="■ پایان ضبط";$("record").classList.add("active");
+    $("recordingConsoleStatus").textContent="در حال ضبط · "+(mimeType||"فرمت پیش‌فرض مرورگر")+" · "+Math.round(options.audioBitsPerSecond/1000)+" kbps";
+  }catch(error){
+    cleanupRecordingInput();recordChunks=[];recording=false;
+    $("record").textContent="● ضبط";$("record").classList.remove("active");
+    $("recordingConsoleStatus").textContent=error.message||"دسترسی میکروفون یا شروع ضبط ناموفق بود.";
+  }finally{recordingStarting=false;if(!recording){$("record").textContent="● ضبط";$("record").classList.remove("active")}}
+};
 function autoPoints(){const key=$("autoParam").value;return automation[key]||(automation[key]=[{step:0,value:50},{step:autoLastStep(),value:50}])}
 function autoMax(){return 100}
 function autoLastStep(){return loopSteps()-1}
