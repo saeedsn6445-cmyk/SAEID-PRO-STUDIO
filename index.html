@@ -95,12 +95,12 @@ function normalizeLaneSettings(input){return lanes.map((lane,index)=>{const item
 function renderLaneSettings(){const index=Math.max(0,Math.min(lanes.length-1,Number($("laneSelect").value)||0)),item=laneSettings[index];$("laneSound").value=item.sound;$("laneVolume").value=item.volume;$("lanePan").value=item.pan;$("laneMute").checked=item.mute;$("laneSolo").checked=item.solo}
 function updateLaneSetting(field,value){const index=Math.max(0,Math.min(lanes.length-1,Number($("laneSelect").value)||0));laneSettings[index][field]=value;if(audioCtx&&laneBusNodes[index])laneBus(index);saveQuickState()}
 $("laneSelect").onchange=renderLaneSettings;
-$("laneSound").onchange=e=>{updateLaneSetting("sound",e.target.value);renderLaneSettings()};
+$("laneSound").onchange=e=>{updateLaneSetting("sound",e.target.value);renderBeat()};
 $("laneVolume").oninput=e=>updateLaneSetting("volume",Number(e.target.value));
 $("lanePan").oninput=e=>updateLaneSetting("pan",Number(e.target.value));
 $("laneMute").onchange=e=>updateLaneSetting("mute",!!e.target.checked);
 $("laneSolo").onchange=e=>updateLaneSetting("solo",!!e.target.checked);
-function renderBeat(){const root=$("sequencer");root.innerHTML="";root.append(Object.assign(document.createElement("div"),{className:"stephead",textContent:"لاین"}));for(let i=0;i<Math.max(16,pattern[0].length);i++){const h=document.createElement("div");h.className="stephead";h.textContent=i+1;root.append(h)}lanes.forEach((l,r)=>{const name=document.createElement("div");name.className="lanename";name.textContent=l.name;root.append(name);pattern[r].forEach((on,i)=>{const b=document.createElement("button");b.className="step"+(on?" on":"");b.dataset.step=i;b.onclick=()=>{pattern[r][i]=!pattern[r][i];b.classList.toggle("on",pattern[r][i]);saveQuickState();};root.append(b)})});renderLaneSettings()}
+function renderBeat(){const root=$("sequencer");root.innerHTML="";root.append(Object.assign(document.createElement("div"),{className:"stephead",textContent:"لاین"}));for(let i=0;i<Math.max(16,pattern[0].length);i++){const h=document.createElement("div");h.className="stephead";h.textContent=i+1;root.append(h)}lanes.forEach((l,r)=>{const name=document.createElement("div");name.className="lanename";name.textContent=SOUND_LABELS[laneSettings[r].sound]||l.name;root.append(name);pattern[r].forEach((on,i)=>{const b=document.createElement("button");b.className="step"+(on?" on":"");b.dataset.step=i;b.onclick=()=>{pattern[r][i]=!pattern[r][i];b.classList.toggle("on",pattern[r][i]);saveQuickState();};root.append(b)})});renderLaneSettings()}
 $("clearbeat").onclick=()=>{pattern=lanes.map(()=>Array(256).fill(false));renderBeat();saveQuickState()};$("randombeat").onclick=()=>{const chance=[.32,.17,.58,.18,.12,.08,.05,.1];pattern=lanes.map((_,r)=>Array.from({length:256},(_,i)=>Math.random()<chance[r]));renderBeat();saveQuickState()};
 function makePreset(kind){
  const p=lanes.map(()=>Array(256).fill(false));
