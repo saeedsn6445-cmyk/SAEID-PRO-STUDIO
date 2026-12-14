@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+const ui = fs.readFileSync('src/audio/drum-sample-bank-ui-v10-20.js', 'utf8');
+assert.match(html, /sampleTune:projectNumber\(item\.sampleTune,0,-24,24\)/);
+assert.match(html, /sampleReverse:!!item\.sampleReverse/);
+assert.match(html, /function sampleBufferForLane\(/);
+assert.match(html, /reversedSampleBuffers=new Map\(\)/);
+assert.match(html, /target\[i\]=source\[source\.length-1-i\]/);
+assert.match(html, /setSampleParams:\(index,patch\)=>/);
+assert.match(html, /source\.playbackRate\.setValueAtTime\(Math\.pow\(2,projectNumber\(setting\.sampleTune,0,-24,24\)\/12\),t\)/);
+assert.match(ui, /tune\.type = "range"/);
+assert.match(ui, /tune\.min = "-12"/);
+assert.match(ui, /tune\.max = "12"/);
+assert.match(ui, /reverse\.type = "checkbox"/);
+assert.match(ui, /sampleReverse: reverse\.checked/);
+console.log('PASS per-lane sample pitch shift, reverse buffer generation, and settings persistence');
