@@ -1,10 +1,10 @@
-/* SAEID PRO STUDIO V10.30 · Live Mixing Desk / channel processing rack */
+/* SAEID PRO STUDIO V10.31 · Advanced Live Mixing Desk / channel processing rack */
 (()=>{
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.createElement("section");root.id="saeid-live-console";
-const storeKey="saeid-live-console-fx-v1030";
-const defaults=()=>({low:0,mid:0,high:0,comp:0,reverb:0,delay:0,output:"audio"});
+const storeKey="saeid-live-console-fx-v1031";
+const defaults=()=>({highpass:25,low:0,lowMid:0,mid:0,presence:0,high:0,lowpass:20000,threshold:-18,knee:8,ratio:3,attack:8,release:120,saturation:0,comp:0,reverb:0,delay:0,output:"audio"});
 let settings={};try{settings=JSON.parse(localStorage.getItem(storeKey)||"{}")||{}}catch(_){}
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number(v)||0));
@@ -134,10 +134,18 @@ function control(label,key,min,max,step,value,unit=""){
 function renderFx(){
  const box=$("#lc-fx-controls");box.innerHTML="";if(!selected){box.innerHTML='<div class="lc-empty">ابتدا یک کانال صوتی بساز.</div>';return}
  const fx=get(selected);
+ box.append(control("HIGH-PASS · LOW CUT","highpass",20,1000,5,fx.highpass," Hz"));
  box.append(control("LOW SHELF · 120 Hz","low",-12,12,.5,fx.low," dB"));
+ box.append(control("LOW-MID · 250 Hz","lowMid",-12,12,.5,fx.lowMid," dB"));
  box.append(control("MID PEAK · 1.1 kHz","mid",-12,12,.5,fx.mid," dB"));
- box.append(control("HIGH SHELF · 8.5 kHz","high",-12,12,.5,fx.high," dB"));
- box.append(control("COMPRESSOR","comp",0,100,1,fx.comp,"%"));
+ box.append(control("PRESENCE · 4.2 kHz","presence",-12,12,.5,fx.presence," dB"));
+ box.append(control("HIGH SHELF · 10 kHz","high",-12,12,.5,fx.high," dB"));
+ box.append(control("LOW-PASS · HIGH CUT","lowpass",1000,20000,100,fx.lowpass," Hz"));
+ box.append(control("COMP THRESHOLD","threshold",-60,0,1,fx.threshold," dB"));
+ box.append(control("COMP RATIO","ratio",1,20,.5,fx.ratio,":1"));
+ box.append(control("COMP ATTACK","attack",1,100,1,fx.attack," ms"));
+ box.append(control("COMP RELEASE","release",10,500,5,fx.release," ms"));
+ box.append(control("SATURATION / DRIVE","saturation",0,100,1,fx.saturation,"%"));
  box.append(control("REVERB SEND","reverb",0,100,1,fx.reverb,"%"));
  box.append(control("DELAY SEND","delay",0,100,1,fx.delay,"%"));
  $("#lc-presets").innerHTML="";presets.forEach(([name,values])=>{const b=document.createElement("button");b.className="lc-preset";b.textContent=name;b.onclick=()=>{settings[selected]={...defaults(),...values};save();window.SaeidLiveAudioBridge?.setTrackFx(selected,get(selected));renderFx();renderRoute()};$("#lc-presets").append(b)});
