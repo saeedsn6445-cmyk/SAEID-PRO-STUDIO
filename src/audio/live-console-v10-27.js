@@ -73,7 +73,7 @@ style.textContent=`
 #saeid-live-console .lc-fx-target{min-width:150px;padding:8px;border:1px solid #5a503f;border-radius:4px;background:#141412;color:#f1e7d4}
 @media(max-width:700px){#saeid-live-console{padding:9px}#saeid-live-console .lc-strip{flex-basis:126px;min-height:325px}#saeid-live-console .lc-buses{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){#saeid-live-console .lc-fx-grid{grid-template-columns:1fr}}
-`;;
+`;
 document.head.append(style);
 root.innerHTML=`
  <div class="lc-head"><div><div class="lc-brand">SAEID · LIVE MIXING CONSOLE <span style="color:#e4b45c">V10.32</span></div><div class="lc-sub">کنسول زندهٔ چندکاناله · فیدر مستقل · پردازش کانال · مسیردهی باس · افکت‌های ارسال</div></div><div class="lc-status"><span class="lc-chip">CHANNELS <b id="lc-count">۰</b></span><span class="lc-chip">BUS <b>۴</b></span><span class="lc-chip">FX ENGINE <b>ONLINE</b></span></div></div>
