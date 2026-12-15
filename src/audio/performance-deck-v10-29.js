@@ -86,5 +86,6 @@ function mount(){
  const observer=new MutationObserver(renderLanes);const trackRoot=$("tracklist");if(trackRoot)observer.observe(trackRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});document.addEventListener("input",e=>{if(e.target.closest("#tracklist .track-title"))renderLanes()});
  load();renderBanks();renderPads();renderKeys();renderLanes();
 }
-function boot(){if($("instruments")){mount();return}const observer=new MutationObserver(()=>{if($("instruments")){observer.disconnect();mount()}});observer.observe(document.body,{childList:true,subtree:true})}\nif(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+function boot(){if($("instruments")){mount();return}const observer=new MutationObserver(()=>{if($("instruments")){observer.disconnect();mount()}});observer.observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
