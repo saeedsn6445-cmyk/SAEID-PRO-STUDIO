@@ -12,7 +12,7 @@ assert.ok(pkg.scripts['android:doctor']);
 assert.ok(fs.existsSync('scripts/android-doctor.mjs'));
 const sw = fs.readFileSync('sw.js', 'utf8');
 const sync = fs.readFileSync('scripts/sync-web-assets.mjs', 'utf8');
-assert.match(sw, /saeid-pro-studio-v10-m32/);
+assert.match(sw, new RegExp('saeid-pro-studio-v10-m' + pkg.version.split('.')[1]));
 assert.match(sync, /live-console-v10-27\.js/);
 assert.match(sync, /instrument-lab-v10-25\.js/);
 assert.match(sw, /live-console-v10-27\.js/);
