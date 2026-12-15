@@ -1,6 +1,6 @@
 {
-  "name": "SAEID PRO STUDIO V10",
-  "short_name": "SAEID PRO",
+  "name": "Saeed SN Pro Studio V10.32",
+  "short_name": "Saeed SN",
   "description": "استودیوی حرفه‌ای ساخت بیت، ضبط چندترک، اتوماسیون و میکس آفلاین",
   "lang": "fa",
   "dir": "rtl",
@@ -17,5 +17,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "10.31.0"
+  "version": "10.32.0"
 }
