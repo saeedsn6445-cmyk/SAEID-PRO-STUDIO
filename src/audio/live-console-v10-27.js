@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.createElement("section");root.id="saeid-live-console";
 const storeKey="saeid-live-console-fx-v1032";
-const defaults=()=>({highpass:25,low:0,lowMid:0,mid:0,presence:0,high:0,lowpass:20000,threshold:-18,knee:8,ratio:3,attack:8,release:120,saturation:0,comp:0,reverb:0,delay:0,output:"audio"});
+const defaults=()=>({highpass:25,inputTrim:0,low:0,lowMid:0,mid:0,presence:0,high:0,lowpass:20000,threshold:-18,knee:8,ratio:3,attack:8,release:120,saturation:0,comp:0,reverb:0,delay:0,output:"audio"});
 let settings={};try{settings=JSON.parse(localStorage.getItem(storeKey)||"{}")||{}}catch(_){}
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number(v)||0));
@@ -95,7 +95,7 @@ style.textContent += `
 #saeid-live-console .lc-strip:after{left:10px;right:10px;height:3px;border-radius:9px;background:linear-gradient(90deg,#286d77,#45e6d4,#8b7bff,#e6ad59);box-shadow:0 0 12px #45e6d444}
 #saeid-live-console .lc-strip.master{border-color:#e4b15b;box-shadow:0 0 22px #e4b15b20,inset 0 1px #ffffff24}
 #saeid-live-console .lc-strip .lc-name{padding:8px 5px;border:1px solid #40536c;border-radius:7px;background:linear-gradient(180deg,#111c2a,#080e17);color:#effaff;font-size:11px;letter-spacing:.07em}
-#saeid-live-console .lc-db{color:#7fe9df;font-size:9px}
+#saeid-live-console .lc-db{color:#7fe9df;font-size:9px}#saeid-live-console .lc-db.clip{color:#ff6477;text-shadow:0 0 10px #ff334d99}
 #saeid-live-console .lc-meter{height:100px;width:12px;border-radius:4px;border:1px solid #42546c;background:repeating-linear-gradient(to top,#1c2a3b 0 5px,#0b111a 5px 7px);box-shadow:inset 0 0 7px #000}
 #saeid-live-console .lc-meter i{background:linear-gradient(to top,#27c78a 0 62%,#b4df58 78%,#ffbd62 91%,#ff5c71 100%);filter:drop-shadow(0 0 5px #42e8d577)}
 #saeid-live-console .lc-fader-area{height:126px;border:1px solid #34465e;border-radius:8px;background:linear-gradient(90deg,#080e17,#1c2a3d 48%,#080e17);box-shadow:inset 0 0 12px #000}
@@ -187,6 +187,7 @@ function control(label,key,min,max,step,value,unit=""){
 function renderFx(){
  const box=$("#lc-fx-controls");box.innerHTML="";if(!selected){box.innerHTML='<div class="lc-empty">ابتدا یک کانال صوتی بساز.</div>';return}
  const fx=get(selected);
+ box.append(control("INPUT TRIM · PRE EQ","inputTrim",-24,24,.5,fx.inputTrim," dB"));
  box.append(control("HIGH-PASS · LOW CUT","highpass",20,1000,5,fx.highpass," Hz"));
  box.append(control("LOW SHELF · 120 Hz","low",-12,12,.5,fx.low," dB"));
  box.append(control("LOW-MID · 250 Hz","lowMid",-12,12,.5,fx.lowMid," dB"));
