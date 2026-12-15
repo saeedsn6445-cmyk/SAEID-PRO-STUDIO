@@ -6,7 +6,8 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './a
   './src/audio/recording-library-v10-15.js',
   './src/audio/recording-library-ui-v10-15.js',
   './src/audio/loop-launcher-ui-v10-18.js',
-  './src/audio/drum-sample-bank-ui-v10-20.js'
+  './src/audio/drum-sample-bank-ui-v10-20.js',
+  './src/audio/instrument-lab-v10-25.js'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
