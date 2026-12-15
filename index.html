@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0d12"><meta name="description" content="استودیوی مستقل ساخت بیت، ضبط، تایم‌لاین چندترک و اتوماسیون موسیقی"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>SAEID PRO STUDIO — V10.34 Dynamic Drum Rack</title>
+<meta name="theme-color" content="#0b0d12"><meta name="description" content="استودیوی مستقل ساخت بیت، ضبط، تایم‌لاین چندترک و اتوماسیون موسیقی"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>Saeed SN Pro Studio — V10.37 Live Mixing Console</title>
 <style>
 :root{--bg:#0b0d12;--panel:#121722;--panel2:#171e2b;--line:#273143;--txt:#eef2f8;--muted:#8c98aa;--cyan:#39d7d0;--purple:#9a7cff;--orange:#ffad5c;--red:#ff667d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% -10%,#1b2840 0,transparent 35%),var(--bg);color:var(--txt);font:14px/1.6 system-ui,Tahoma,Arial}
@@ -383,7 +383,7 @@ window.SaeidLiveAudioBridge={
  setTrackGain(name,value){for(const x of activeAudio)if(x?.trackName===name)x.gain.gain.setTargetAtTime(Math.max(0,Math.min(1.5,Number(value)||0)),audioCtx.currentTime,.015)},
  setTrackPan(name,value){for(const x of activeAudio)if(x?.trackName===name)x.pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,Number(value)||0)),audioCtx.currentTime,.015)},
  setTrackFx(name,fx){for(const x of activeAudio)if(x?.trackName===name)applyLiveFxToChain(x,fx)},
- getTrackMeter(name){const x=activeAudio.find(v=>v?.trackName===name);if(!x?.analyser)return {rms:0,peak:0};const data=new Float32Array(x.analyser.fftSize);x.analyser.getFloatTimeDomainData(data);let sum=0,peak=0;for(const v of data){sum+=v*v;peak=Math.max(peak,Math.abs(v))}return {rms:Math.min(1,Math.sqrt(sum/data.length)*3.2),peak}},
+ getTrackMeter(name){const x=activeAudio.find(v=>v?.trackName===name);if(!x?.analyser)return {rms:0,peak:0,reduction:0};const data=new Float32Array(x.analyser.fftSize);x.analyser.getFloatTimeDomainData(data);let sum=0,peak=0;for(const v of data){sum+=v*v;peak=Math.max(peak,Math.abs(v))}return {rms:Math.min(1,Math.sqrt(sum/data.length)*3.2),peak,reduction:x.compressor?.reduction||0}},
  getTrackLevel(name){return this.getTrackMeter(name).rms}
 };
 async function playTrack(tr){if(!tr.buffer||tr.mute||(tracks.some(t=>t.solo)&&!tr.solo))return;const c=audio(),src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner();src.buffer=tr.buffer;gain.gain.value=tr.gain??1;const chain=makeLiveTrackChain(tr,src,gain,pan);const a=Math.max(0,tr.trimStart||0),end=Math.min(tr.duration??tr.buffer.duration,tr.trimEnd??tr.buffer.duration),duration=Math.max(0,end-a);if(duration>0){applyClipFade(gain,c.currentTime,duration,tr.gain??1);previewAudio.push(src);src.onended=()=>{previewAudio=previewAudio.filter(x=>x!==src)};src.start(c.currentTime,a,duration)}}
