@@ -217,6 +217,6 @@ $("#lc-add").onclick=()=>$("#addtrack")?.click();$("#lc-refresh").onclick=()=>{r
 const observer=new MutationObserver(()=>{renderChannels();renderBuses();renderFx();renderRoute()});const trackRoot=$("#tracklist");if(trackRoot)observer.observe(trackRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 document.addEventListener("input",e=>{if(e.target.matches(".track-title")){renderChannels();refreshTargets()}});
 renderChannels();renderBuses();renderMasterFx();renderFx();renderRoute();
-function tickMeters(){ $(".lc-strip").forEach(card=>{const level=window.SaeidLiveAudioBridge?.getTrackLevel(card.dataset.trackName)||0;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.height=Math.round(level*100)+"%"});requestAnimationFrame(tickMeters)}
+function tickMeters(){ $(".lc-strip").forEach(card=>{const meter=window.SaeidLiveAudioBridge?.getTrackMeter(card.dataset.trackName)||{rms:0,peak:0};const level=meter.rms||0;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.height=Math.round(level*100)+"%";const db=card.querySelector(".lc-db");if(db){const peak=meter.peak||0;db.textContent=peak>.0001?"PK "+(20*Math.log10(peak)).toFixed(1)+" dB":"PK −∞ dB";db.classList.toggle("clip",peak>=.98)}});requestAnimationFrame(tickMeters)}
 requestAnimationFrame(tickMeters);
 })();
