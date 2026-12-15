@@ -2,10 +2,10 @@ name: Deploy online studio (GitHub Pages)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '30 4 1 * *'
   push:
     branches: [main]
-    paths-ignore:
-      - '.github/workflows/android-debug-apk.yml'
 
 permissions:
   contents: read
@@ -25,41 +25,34 @@ jobs:
     steps:
       - name: دریافت سورس استودیو
         uses: actions/checkout@v4
+
       - name: بررسی نسخه و فایل‌های وب
         run: |
           test -f index.html
           test -f manifest.webmanifest
           test -f sw.js
           test -f src/audio/live-console-v10-27.js
+          test -f src/audio/instrument-lab-v10-25.js
           test -f icon.svg
+          node --check sw.js
           node --check src/audio/live-console-v10-27.js
-          node -e "const m=require('./package.json'); if(m.version!=='10.27.0') process.exit(1); console.log('SAEID PRO STUDIO',m.version)"
-      - name: فعال‌سازی انتشار GitHub Pages
-        uses: actions/github-script@v7
-        with:
-          script: |
-            try {
-              await github.rest.repos.createPagesSite({ owner: context.repo.owner, repo: context.repo.repo, build_type: 'workflow' });
-              core.info('GitHub Pages site created with Actions deployment.');
-            } catch (error) {
-              if (error.status === 409 || error.status === 422) {
-                core.info('GitHub Pages is already configured; continuing.');
-              } else {
-                throw error;
-              }
-            }
+          node --check src/audio/instrument-lab-v10-25.js
+          node -e "const m=require('./package.json'); if(m.version!=='10.28.0') process.exit(1); console.log('SAEID PRO STUDIO',m.version)"
+
       - name: آماده‌سازی GitHub Pages
         uses: actions/configure-pages@v5
+
       - name: آماده‌سازی فایل‌های انتشار
         run: |
-          touch .nojekyll
           mkdir -p public
-          cp -R index.html manifest.webmanifest sw.js icon.svg audio-engine-v10.js sample-editing-engine-v10-23.js src public/\n          touch public/.nojekyll
-          cp -R assets public/ 2>/dev/null || true
+          cp -R index.html manifest.webmanifest sw.js icon.svg audio-engine-v10.js sample-editing-engine-v10-23.js src public/
+          touch public/.nojekyll
+
       - name: بارگذاری نسخه آنلاین
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
+
       - name: انتشار آنلاین
         id: deployment
         uses: actions/deploy-pages@v4
