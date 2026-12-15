@@ -351,13 +351,14 @@ function makeLiveTrackChain(tr,src,gain,pan){
  const rv=c.createGain(),dl=c.createGain();
  rv.gain.value=Math.max(0,Math.min(100,Number(fx.reverb)||0))/100*.35;
  dl.gain.value=Math.max(0,Math.min(100,Number(fx.delay)||0))/100*.3;
+ const polarity=c.createGain();polarity.gain.value=fx.phaseInvert?-1:1;
  const analyser=c.createAnalyser();analyser.fftSize=512;
  src.connect(trimGain);trimGain.connect(gain);gain.connect(hp);hp.connect(low);low.connect(lowMid);lowMid.connect(mid);mid.connect(presence);presence.connect(high);high.connect(lp);lp.connect(comp);comp.connect(shaper);
- shaper.connect(analyser);analyser.connect(pan);
+ shaper.connect(polarity);polarity.connect(analyser);analyser.connect(pan);
  const route=fx.output==="drums"?(drumGain||dryGain):fx.output==="bass"?(bassGain||dryGain):(audioGain||dryGain);
- pan.connect(route);shaper.connect(rv);rv.connect(reverbNode);shaper.connect(dl);dl.connect(delayNode);
+ pan.connect(route);polarity.connect(rv);rv.connect(reverbNode);polarity.connect(dl);dl.connect(delayNode);
  pan.pan.value=tr.pan||0;
- return {src,gain,trimGain,pan,eqHighpass:hp,eqLow:low,eqLowMid:lowMid,eqMid:mid,eqPresence:presence,eqHigh:high,eqLowpass:lp,compressor:comp,saturator:shaper,analyser,reverbSend:rv,delaySend:dl,trackName:tr.name,route};
+ return {src,gain,trimGain,pan,eqHighpass:hp,eqLow:low,eqLowMid:lowMid,eqMid:mid,eqPresence:presence,eqHigh:high,eqLowpass:lp,compressor:comp,saturator:shaper,polarity,analyser,reverbSend:rv,delaySend:dl,trackName:tr.name,route};
 }
 function applyLiveFxToChain(chain,fx){
  if(!chain)return;const c=audio(),now=c.currentTime;
@@ -372,6 +373,7 @@ function applyLiveFxToChain(chain,fx){
  set(chain.compressor,"attack",Math.max(.001,Math.min(.1,(Number(fx.attack)||8)/1000)));
  set(chain.compressor,"release",Math.max(.01,Math.min(1,(Number(fx.release)||120)/1000)));
  if(chain.saturator)chain.saturator.curve=makeSaturationCurve(fx.saturation);
+ set(chain.polarity,"gain",fx.phaseInvert?-1:1);
  set(chain.reverbSend,"gain",Math.max(0,Math.min(100,Number(fx.reverb)||0))/100*.35);
  set(chain.delaySend,"gain",Math.max(0,Math.min(100,Number(fx.delay)||0))/100*.3);
  const route=fx.output==="drums"?(drumGain||dryGain):fx.output==="bass"?(bassGain||dryGain):(audioGain||dryGain);
