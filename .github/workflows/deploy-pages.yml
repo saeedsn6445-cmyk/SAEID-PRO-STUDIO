@@ -1,0 +1,51 @@
+name: Deploy online studio (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/workflows/android-debug-apk.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت سورس استودیو
+        uses: actions/checkout@v4
+      - name: بررسی نسخه و فایل‌های وب
+        run: |
+          test -f index.html
+          test -f manifest.webmanifest
+          test -f sw.js
+          test -f src/audio/live-console-v10-27.js
+          test -f icon.svg
+          node --check src/audio/live-console-v10-27.js
+          node -e "const m=require('./package.json'); if(m.version!=='10.27.0') process.exit(1); console.log('SAEID PRO STUDIO',m.version)"
+      - name: آماده‌سازی GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: آماده‌سازی فایل‌های انتشار
+        run: |
+          touch .nojekyll
+          mkdir -p public
+          cp -R index.html manifest.webmanifest sw.js icon.svg audio-engine-v10.js sample-editing-engine-v10-23.js src public/
+          cp -R assets public/ 2>/dev/null || true
+      - name: بارگذاری نسخه آنلاین
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: انتشار آنلاین
+        id: deployment
+        uses: actions/deploy-pages@v4
