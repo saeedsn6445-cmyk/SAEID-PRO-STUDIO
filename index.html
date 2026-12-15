@@ -314,12 +314,13 @@ function decodeBase64Blob(value,mimeType){if(typeof value!=="string"||value.leng
 function bufferToWavBase64(buffer){const wav=encodeWav(buffer);let binary="";const bytes=new Uint8Array(wav);for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary)}
 function decodeBase64Wav(b64,name){const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return audio().decodeAudioData(bytes.buffer).then(buffer=>({id:trackSeq++,name,buffer,mute:false,duration:buffer.duration}))}
 $("load").onclick=()=>$("projectfile").click();
+function trackCapacity(){const memory=Number(navigator.deviceMemory)||4;return Math.max(96,Math.min(512,Math.round(memory*64)))}
 function projectNumber(value,fallback,min,max){const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback}
 function normalizeGrid(rows,count,fallback){if(rows===undefined)return fallback.map(row=>row.slice());if(!Array.isArray(rows)||rows.length>count||rows.some(row=>!Array.isArray(row)))throw new Error("ساختار الگو یا پیانو رول معتبر نیست");return Array.from({length:count},(_,r)=>Array.from({length:256},(_,i)=>Array.isArray(rows[r])&&rows[r].length?!!rows[r][i%rows[r].length]:false))}
 async function importProjectData(d){
  if(!d||typeof d!=="object"||Array.isArray(d))throw new Error("ساختار فایل پروژه معتبر نیست");
  if(d.version!==undefined&&Number(d.version)!==10)throw new Error("این فایل متعلق به نسخهٔ دیگری از استودیو است");
- if(d.tracks!==undefined&&(!Array.isArray(d.tracks)||d.tracks.length>64))throw new Error("فهرست ترک‌ها معتبر نیست یا بیش از ۶۴ ترک دارد");
+ if(d.tracks!==undefined&&(!Array.isArray(d.tracks)||d.tracks.length>trackCapacity()))throw new Error("تعداد ترک‌های فایل از ظرفیت حافظه و توان دستگاه بیشتر است؛ فایل را در چند پروژه تقسیم کن.");
  const nextPattern=normalizeGrid(d.pattern,8,pattern),nextNotes=normalizeGrid(d.notes,8,notes),nextLoopSlots=normalizeLoopSlots(d.loopSlots);let nextLaneSettings=normalizeLaneSettings(d.laneSettings),nextPatternSlots=normalizePatternSlots(d.patternSlots);const nextHarmonyBassMap=d.harmonyBassMap&&typeof d.harmonyBassMap==="object"?Object.fromEntries(Object.entries(d.harmonyBassMap).filter(([k,v])=>Number.isInteger(Number(k))&&Number(k)>=0&&Number(k)<256&&Number.isFinite(Number(v))).map(([k,v])=>[Number(k),Math.max(0,Math.min(127,Number(v)))])):{};const nextHarmonyState=d.harmonyState&&typeof d.harmonyState==="object"?{...harmonyState,...d.harmonyState}:{...harmonyState};
  if(d.laneSampleMedia!==undefined&&!Array.isArray(d.laneSampleMedia))throw new Error("فهرست سمپل‌های پروژه معتبر نیست");
  const sampleMediaMap=new Map();let importedSampleBytes=0;
