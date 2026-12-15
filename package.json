@@ -1,8 +1,8 @@
 {
   "name": "saeid-pro-studio",
-  "version": "10.36.0",
+  "version": "10.37.0",
   "private": true,
-  "description": "Saeed SN Pro Studio V10.36 - logarithmic channel faders, master limiter controls and live metering",
+  "description": "Saeed SN Pro Studio V10.37 - live channel phase inversion, gain-reduction metering, calibrated faders and master limiter",
   "scripts": {
     "assets:sync": "node scripts/sync-web-assets.mjs",
     "cap:add:android": "npm run assets:sync && cap add android",
