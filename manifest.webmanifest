@@ -1,5 +1,5 @@
 {
-  "name": "Saeed SN Pro Studio V10.33",
+  "name": "Saeed SN Pro Studio V10.34",
   "short_name": "Saeed SN",
   "description": "استودیوی حرفه‌ای ساخت بیت، ضبط چندترک، اتوماسیون و میکس آفلاین",
   "lang": "fa",
@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0d12",
-  "theme_color": "#0b0d12",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
   "icons": [
     {
       "src": "icon.svg",
@@ -17,5 +17,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "10.33.0"
+  "version": "10.34.0"
 }
