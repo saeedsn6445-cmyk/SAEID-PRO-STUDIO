@@ -7,6 +7,7 @@
 - Added filter cutoff/resonance and ADSR envelope controls.
 - Added an audio sampler that imports user-supplied audio files and plays them chromatically by pitch shifting.
 - Added isolated instrument-performance recording through MediaRecorder and automatic handoff to the central recording library and project timeline.
+- Added global recording modes: capture the complete studio master mix together with microphone input, or capture microphone-only takes separately. The complete-mix path taps the post-limiter master output and adds the microphone input to the recording bus without feeding it back to the speakers.
 - Added local persistence for patch and performance-control settings.
 
 ## Important sound-library scope
