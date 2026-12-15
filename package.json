@@ -1,8 +1,8 @@
 {
   "name": "saeid-pro-studio",
-  "version": "10.34.0",
+  "version": "10.35.0",
   "private": true,
-  "description": "Saeed SN Pro Studio V10.34 - premium live mixing console visual overhaul",
+  "description": "Saeed SN Pro Studio V10.35 - live console input trim and per-channel peak metering",
   "scripts": {
     "assets:sync": "node scripts/sync-web-assets.mjs",
     "cap:add:android": "npm run assets:sync && cap add android",
