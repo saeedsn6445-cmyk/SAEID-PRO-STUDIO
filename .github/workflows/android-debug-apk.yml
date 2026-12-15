@@ -71,8 +71,21 @@ jobs:
       - name: بررسی پیش‌نیازهای ساخت
         run: npm run android:doctor
 
+      - name: تنظیم آینه پایدار Maven Central
+        run: |
+          cat > gradle-mirror.init.gradle <<'EOF'
+          def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories.maven { url = uri(centralMirror) }
+          }
+          allprojects {
+            buildscript.repositories.maven { url = uri(centralMirror) }
+            repositories.maven { url = uri(centralMirror) }
+          }
+          EOF
+
       - name: ساخت APK آزمایشی
-        run: npm run android:build:debug
+        run: cd android && ./gradlew --init-script ../gradle-mirror.init.gradle --no-daemon --stacktrace assembleDebug
 
       - name: آماده‌سازی فایل نصب ماهانه
         if: github.event_name != 'pull_request'
