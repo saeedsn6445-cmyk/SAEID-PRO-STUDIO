@@ -3,7 +3,7 @@
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.createElement("section");root.id="saeid-live-console";
-const storeKey="saeid-live-console-fx-v1031";
+const storeKey="saeid-live-console-fx-v1032";
 const defaults=()=>({highpass:25,low:0,lowMid:0,mid:0,presence:0,high:0,lowpass:20000,threshold:-18,knee:8,ratio:3,attack:8,release:120,saturation:0,comp:0,reverb:0,delay:0,output:"audio"});
 let settings={};try{settings=JSON.parse(localStorage.getItem(storeKey)||"{}")||{}}catch(_){}
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -14,64 +14,69 @@ window.SaeidLiveConsoleFx={get,all:()=>settings};
 const style=document.createElement("style");
 style.textContent=`
 #mixer>.panelhead,#mixer>#mixchannels,#mixer>.grid2{display:none!important}
-#saeid-live-console{direction:rtl;margin:0 0 16px;padding:14px;border:1px solid #405571;border-radius:20px;background:radial-gradient(ellipse at 82% -8%,#40577b55,transparent 42%),linear-gradient(145deg,#111b2b,#080d15);box-shadow:0 20px 55px #0008;color:#edf4ff}
+#saeid-live-console{direction:rtl;margin:0 0 16px;padding:13px;border:1px solid #45413a;border-radius:12px;background:radial-gradient(ellipse at 50% -18%,#a9782930,transparent 48%),linear-gradient(145deg,#191a1b,#0d0e0f 68%,#171512);box-shadow:0 22px 58px #000b,inset 0 1px #ffffff12;color:#e8e4dc;font-family:inherit}
 #saeid-live-console *{box-sizing:border-box}
-#saeid-live-console .lc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 2px 13px;border-bottom:1px solid #2a3a50}
-#saeid-live-console .lc-brand{font-size:15px;font-weight:950;letter-spacing:.08em;color:#f5f8ff}
-#saeid-live-console .lc-sub{font-size:10px;color:#93a8c1;margin-top:3px}
+#saeid-live-console .lc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 3px 13px;border-bottom:1px solid #484035}
+#saeid-live-console .lc-brand{font-size:15px;font-weight:950;letter-spacing:.09em;color:#f5eee2}
+#saeid-live-console .lc-sub{font-size:10px;color:#a89d8a;margin-top:4px}
 #saeid-live-console .lc-status{display:flex;gap:6px;flex-wrap:wrap}
-#saeid-live-console .lc-chip{padding:5px 9px;border:1px solid #344962;border-radius:8px;background:#0b1420;color:#a9c1d9;font-size:9px}
-#saeid-live-console .lc-chip b{color:#5ce2d2;margin-right:4px}
-#saeid-live-console .lc-tabs{display:flex;gap:7px;overflow:auto;padding:12px 0}
-#saeid-live-console .lc-tab{flex:0 0 auto;padding:8px 13px;border:1px solid #354960;border-radius:9px;background:linear-gradient(145deg,#1c2a3e,#0d1521);color:#b9c9dc;font-size:10px;font-weight:800}
-#saeid-live-console .lc-tab.active{background:linear-gradient(135deg,#0d6668,#293e65);border-color:#54e2d2;color:white;box-shadow:0 0 18px #3ddac533}
+#saeid-live-console .lc-chip{padding:5px 9px;border:1px solid #514632;border-radius:5px;background:linear-gradient(180deg,#25221c,#111);color:#c4b99f;font-size:9px;box-shadow:inset 0 1px #ffffff0c}
+#saeid-live-console .lc-chip b{color:#f2b84b;margin-right:4px}
+#saeid-live-console .lc-tabs{display:flex;gap:6px;overflow:auto;padding:12px 0}
+#saeid-live-console .lc-tab{flex:0 0 auto;padding:9px 14px;border:1px solid #4b4438;border-radius:5px;background:linear-gradient(180deg,#2b2a27,#171717);color:#c9c1b2;font-size:10px;font-weight:850;box-shadow:0 2px 3px #0008,inset 0 1px #ffffff14}
+#saeid-live-console .lc-tab.active{background:linear-gradient(180deg,#76521e,#3e2d15);border-color:#d29b3b;color:#fff4dc;box-shadow:0 0 0 1px #d29b3b33,inset 0 1px #fff3}
 #saeid-live-console .lc-view{display:none}#saeid-live-console .lc-view.active{display:block}
-#saeid-live-console .lc-section{padding:12px;margin:0 0 10px;border:1px solid #2c4058;border-radius:14px;background:linear-gradient(155deg,#121e2d,#0b121d)}
-#saeid-live-console .lc-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-#saeid-live-console .lc-section-head b{font-size:11px;letter-spacing:.05em}
+#saeid-live-console .lc-section{padding:12px;margin:0 0 10px;border:1px solid #393630;border-radius:8px;background:linear-gradient(155deg,#20201e,#111211);box-shadow:inset 0 1px #ffffff0a,0 8px 18px #0005}
+#saeid-live-console .lc-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#saeid-live-console .lc-section-head b{font-size:11px;letter-spacing:.06em;color:#e8dfce}
 #saeid-live-console .lc-actions{display:flex;gap:6px;flex-wrap:wrap}
 #saeid-live-console button{font:inherit;cursor:pointer}
-#saeid-live-console .lc-btn{padding:7px 10px;border:1px solid #3a506b;border-radius:8px;background:linear-gradient(145deg,#24354c,#111b2a);color:#eaf3ff;font-size:10px}
-#saeid-live-console .lc-btn.primary{border-color:#3bd7c9;background:linear-gradient(120deg,#0c7775,#234d7c)}
-#saeid-live-console .lc-bank{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;scroll-snap-type:x proximity;align-items:stretch}
-#saeid-live-console .lc-strip{position:relative;flex:0 0 138px;min-height:300px;padding:10px 9px 11px;border:1px solid #3a4d66;border-radius:13px;background:linear-gradient(165deg,#1b2b40 0%,#101a29 52%,#090f18 100%);box-shadow:inset 0 1px #ffffff12,0 8px 16px #0005;display:flex;flex-direction:column;align-items:center;gap:7px;scroll-snap-align:start}
-#saeid-live-console .lc-strip.master{border-color:#46d9ce;box-shadow:0 0 18px #2bd8ce22,inset 0 1px #ffffff18}
-#saeid-live-console .lc-strip .lc-name{width:100%;padding:5px 4px;border:1px solid #31445b;border-radius:7px;background:#0a121e;color:#f2f7ff;text-align:center;font-size:10px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#saeid-live-console .lc-db{font-size:9px;color:#90a8c1;font-variant-numeric:tabular-nums}
-#saeid-live-console .lc-meter{width:100%;height:8px;border-radius:10px;background:#09131d;border:1px solid #283c52;overflow:hidden}
-#saeid-live-console .lc-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,#35d5c7,#b8df6d 75%,#ffb25d);transition:width .08s}
-#saeid-live-console .lc-fader-area{height:124px;width:100%;display:flex;justify-content:center;align-items:center;position:relative}
-#saeid-live-console .lc-fader{width:112px;transform:rotate(-90deg);accent-color:#54e0d1}
-#saeid-live-console .lc-fader:focus-visible,#saeid-live-console input:focus-visible,#saeid-live-console select:focus-visible{outline:2px solid #65e9da;outline-offset:3px}
-#saeid-live-console .lc-pan{width:100%;accent-color:#a88bff}
-#saeid-live-console .lc-small{font-size:9px;color:#93a8c1}
-#saeid-live-console .lc-buttons{display:flex;gap:5px}
-#saeid-live-console .lc-buttons button{min-width:31px;padding:5px 7px;border:1px solid #3b5068;border-radius:7px;background:#101b2a;color:#a9bed4;font-size:9px}
-#saeid-live-console .lc-buttons button.on{background:#145b59;border-color:#51e2d1;color:#fff}
-#saeid-live-console .lc-fxbtn{width:100%;padding:6px;border:1px solid #3c526b;border-radius:7px;background:linear-gradient(120deg,#312957,#152b3c);color:#d8d1ff;font-size:9px}
-#saeid-live-console .lc-empty{padding:25px;color:#91a7bf;text-align:center;font-size:11px}
+#saeid-live-console .lc-btn{padding:8px 11px;border:1px solid #62543b;border-radius:5px;background:linear-gradient(180deg,#35312a,#1b1a17);color:#eee4d0;font-size:10px;box-shadow:0 2px 3px #0008,inset 0 1px #ffffff14}
+#saeid-live-console .lc-btn.primary{border-color:#d6a64d;background:linear-gradient(180deg,#8b6328,#493116);color:#fff3d8}
+#saeid-live-console .lc-bank{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 13px;scroll-snap-type:x mandatory;align-items:stretch;overscroll-behavior-x:contain}
+#saeid-live-console .lc-strip{position:relative;flex:0 0 132px;min-height:332px;padding:9px 8px 10px;border:1px solid #4a453b;border-radius:6px;background:linear-gradient(165deg,#34332f 0%,#252522 17%,#171817 62%,#101110 100%);box-shadow:inset 0 1px #ffffff20,inset 0 -2px #000b,0 7px 14px #0008;display:flex;flex-direction:column;align-items:center;gap:7px;scroll-snap-align:start}
+#saeid-live-console .lc-strip:after{content:"";position:absolute;top:0;left:8px;right:8px;height:2px;background:linear-gradient(90deg,#70501f,#d5a74e,#70501f);opacity:.85}
+#saeid-live-console .lc-strip.master{border-color:#bd9146;box-shadow:0 0 16px #c18b3024,inset 0 1px #ffffff20}
+#saeid-live-console .lc-strip .lc-name{width:100%;padding:7px 4px 6px;border:1px solid #5b5140;border-radius:3px;background:linear-gradient(180deg,#151514,#080909);color:#f3e7d0;text-align:center;font-size:10px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em;box-shadow:inset 0 1px 5px #000}
+#saeid-live-console .lc-db{font-size:8px;color:#b9a77f;font-variant-numeric:tabular-nums;letter-spacing:.13em}
+#saeid-live-console .lc-meter{width:9px;height:82px;border-radius:2px;background:repeating-linear-gradient(to top,#262722 0 5px,#111 5px 7px);border:1px solid #5b5546;overflow:hidden;position:relative;box-shadow:inset 0 0 5px #000}
+#saeid-live-console .lc-meter i{position:absolute;bottom:0;left:0;right:0;width:100%;height:0;background:linear-gradient(to top,#46a66c 0 65%,#c7c34d 78%,#e6a23e 91%,#d64c37 100%);transition:height .07s}
+#saeid-live-console .lc-fader-area{height:112px;width:100%;display:flex;justify-content:center;align-items:center;position:relative;border:1px solid #3d3a33;border-radius:4px;background:linear-gradient(90deg,#111 0%,#242320 48%,#111 100%);box-shadow:inset 0 0 7px #000}
+#saeid-live-console .lc-fader-area:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(to bottom,#8c8067 0 1px,transparent 1px 9px);opacity:.65}
+#saeid-live-console .lc-fader{position:relative;z-index:1;width:102px;transform:rotate(-90deg);accent-color:#e0ad4e;cursor:grab}
+#saeid-live-console .lc-fader::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#5b5548,#aaa08b,#5b5548);border:1px solid #080808}
+#saeid-live-console .lc-fader::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:25px;margin-top:-11px;border:1px solid #e5c27b;border-radius:3px;background:linear-gradient(90deg,#5b5345,#d5c6a5 35%,#82745d 65%,#29251e);box-shadow:0 2px 5px #000c}
+#saeid-live-console .lc-fader:focus-visible,#saeid-live-console input:focus-visible,#saeid-live-console select:focus-visible{outline:2px solid #e3b45b;outline-offset:3px}
+#saeid-live-console .lc-pan{width:100%;accent-color:#d5a64d}
+#saeid-live-console .lc-small{font-size:8px;color:#b1a58d;letter-spacing:.08em}
+#saeid-live-console .lc-buttons{display:flex;gap:7px}
+#saeid-live-console .lc-buttons button{min-width:34px;padding:6px 8px;border:1px solid #625a4c;border-radius:4px;background:linear-gradient(180deg,#3b3933,#1b1b19);color:#d8d0c0;font-size:9px;font-weight:900;box-shadow:0 2px 3px #0008,inset 0 1px #ffffff16}
+#saeid-live-console .lc-buttons button.on{background:linear-gradient(180deg,#b77d2a,#674419);border-color:#e6b95e;color:#fff5df;box-shadow:0 0 9px #c58b3333}
+#saeid-live-console .lc-fxbtn{width:100%;padding:7px 5px;border:1px solid #65543a;border-radius:4px;background:linear-gradient(180deg,#4b3b24,#211b13);color:#f0d7a8;font-size:9px;box-shadow:0 2px 3px #0008}
+#saeid-live-console .lc-empty{padding:25px;color:#b1a58d;text-align:center;font-size:11px}
 #saeid-live-console .lc-buses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#saeid-live-console .lc-bus{padding:10px;border:1px solid #344960;border-radius:11px;background:linear-gradient(145deg,#1a293d,#0c1420)}
-#saeid-live-console .lc-bus b{display:block;font-size:10px;margin-bottom:7px}
-#saeid-live-console .lc-bus input{width:100%;accent-color:#50ddcf}
-#saeid-live-console .lc-value{font-size:10px;color:#a9c0d8;font-variant-numeric:tabular-nums}
+#saeid-live-console .lc-bus{padding:10px;border:1px solid #494236;border-radius:6px;background:linear-gradient(145deg,#302e28,#171817)}
+#saeid-live-console .lc-bus b{display:block;font-size:10px;margin-bottom:7px;color:#ead8b6}
+#saeid-live-console .lc-bus input{width:100%;accent-color:#d6a34a}
+#saeid-live-console .lc-value{font-size:10px;color:#e0c58f;font-variant-numeric:tabular-nums}
 #saeid-live-console .lc-fx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-#saeid-live-console .lc-control{display:grid;gap:6px;padding:10px;border:1px solid #2c4057;border-radius:10px;background:#0a121e}
-#saeid-live-console .lc-control label{font-size:10px;color:#adbed1;display:flex;justify-content:space-between;gap:8px}
-#saeid-live-console .lc-control input{width:100%;accent-color:#9c85ff}
-#saeid-live-console .lc-control select{width:100%;padding:8px;border:1px solid #3a5068;border-radius:8px;background:#111c2a;color:#eaf3ff}
+#saeid-live-console .lc-control{display:grid;gap:7px;padding:10px;border:1px solid #403c33;border-radius:6px;background:linear-gradient(145deg,#262520,#121312)}
+#saeid-live-console .lc-control label{font-size:10px;color:#c9bea8;display:flex;justify-content:space-between;gap:8px}
+#saeid-live-console .lc-control label b{color:#e8b65b}
+#saeid-live-console .lc-control input{width:100%;accent-color:#d5a64d}
+#saeid-live-console .lc-control select{width:100%;padding:8px;border:1px solid #5a503f;border-radius:4px;background:#141412;color:#f1e7d4}
 #saeid-live-console .lc-preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#saeid-live-console .lc-preset{padding:10px 8px;border:1px solid #3b5068;border-radius:9px;background:linear-gradient(145deg,#1c2a40,#101827);color:#dce8f6;font-size:10px;text-align:center}
-#saeid-live-console .lc-preset:active{border-color:#52dfd0;background:#16464c}
+#saeid-live-console .lc-preset{padding:11px 8px;border:1px solid #534936;border-radius:5px;background:linear-gradient(180deg,#373228,#1b1a16);color:#e8d9bd;font-size:10px;text-align:center;box-shadow:0 2px 3px #0008,inset 0 1px #ffffff10}
+#saeid-live-console .lc-preset:active{border-color:#e2b65f;background:linear-gradient(180deg,#755222,#382914)}
 #saeid-live-console .lc-route-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#saeid-live-console .lc-note{font-size:10px;color:#8da2b9;line-height:1.8}
-#saeid-live-console .lc-fx-target{min-width:150px;padding:8px;border:1px solid #405671;border-radius:8px;background:#0a121e;color:#eaf3ff}
-@media(max-width:700px){#saeid-live-console{padding:10px}#saeid-live-console .lc-strip{flex-basis:125px;min-height:285px}#saeid-live-console .lc-buses{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#saeid-live-console .lc-note{font-size:10px;color:#a99e88;line-height:1.9}
+#saeid-live-console .lc-fx-target{min-width:150px;padding:8px;border:1px solid #5a503f;border-radius:4px;background:#141412;color:#f1e7d4}
+@media(max-width:700px){#saeid-live-console{padding:9px}#saeid-live-console .lc-strip{flex-basis:126px;min-height:325px}#saeid-live-console .lc-buses{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){#saeid-live-console .lc-fx-grid{grid-template-columns:1fr}}
-`;
+`;;
 document.head.append(style);
 root.innerHTML=`
- <div class="lc-head"><div><div class="lc-brand">SAEID · LIVE MIXING DESK <span style="color:#50dfd0">V10.30</span></div><div class="lc-sub">کنسول زندهٔ چندکاناله · فیدر مستقل · پردازش کانال · مسیردهی باس · افکت‌های ارسال</div></div><div class="lc-status"><span class="lc-chip">CHANNELS <b id="lc-count">۰</b></span><span class="lc-chip">BUS <b>۴</b></span><span class="lc-chip">FX ENGINE <b>ONLINE</b></span></div></div>
+ <div class="lc-head"><div><div class="lc-brand">SAEID · LIVE MIXING CONSOLE <span style="color:#e4b45c">V10.32</span></div><div class="lc-sub">کنسول زندهٔ چندکاناله · فیدر مستقل · پردازش کانال · مسیردهی باس · افکت‌های ارسال</div></div><div class="lc-status"><span class="lc-chip">CHANNELS <b id="lc-count">۰</b></span><span class="lc-chip">BUS <b>۴</b></span><span class="lc-chip">FX ENGINE <b>ONLINE</b></span></div></div>
  <div class="lc-tabs"><button class="lc-tab active" data-view="channels">کانال‌ها</button><button class="lc-tab" data-view="fx">پکیج افکت‌ها</button><button class="lc-tab" data-view="buses">باس و مستر</button><button class="lc-tab" data-view="routing">مسیردهی</button></div>
  <div class="lc-view active" data-panel="channels"><div class="lc-section"><div class="lc-section-head"><b>LIVE CHANNEL STRIPS · فیدرهای مستقل</b><div class="lc-actions"><button class="lc-btn primary" id="lc-add">+ افزودن کانال صوتی</button><button class="lc-btn" id="lc-refresh">همگام‌سازی</button></div></div><div class="lc-bank" id="lc-bank"></div><div class="lc-note">هر ترک صوتی یک استریپ مستقل می‌گیرد؛ کنترل‌های Gain / Pan / Mute / Solo و بازکردن رک پردازش برای هر کانال جداگانه است.</div></div></div>
  <div class="lc-view" data-panel="fx"><div class="lc-section"><div class="lc-section-head"><b>CHANNEL INSERTS · EQ / DYNAMICS / SEND FX</b><select class="lc-fx-target" id="lc-target"></select></div><div id="lc-fx-controls" class="lc-fx-grid"></div></div><div class="lc-section"><div class="lc-section-head"><b>FX PACKAGE LIBRARY · پکیج‌های آماده</b></div><div class="lc-preset-grid" id="lc-presets"></div><p class="lc-note">پکیج‌ها پارامترهای واقعی EQ سه‌باند، کمپرسور، ارسال ریورب/دیلی و خروجی باس را روی کانال انتخاب‌شده اعمال می‌کنند.</p></div></div>
@@ -163,6 +168,6 @@ $("#lc-add").onclick=()=>$("#addtrack")?.click();$("#lc-refresh").onclick=()=>{r
 const observer=new MutationObserver(()=>{renderChannels();renderBuses();renderFx();renderRoute()});const trackRoot=$("#tracklist");if(trackRoot)observer.observe(trackRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 document.addEventListener("input",e=>{if(e.target.matches(".track-title")){renderChannels();refreshTargets()}});
 renderChannels();renderBuses();renderMasterFx();renderFx();renderRoute();
-function tickMeters(){ $(".lc-strip").forEach(card=>{const level=window.SaeidLiveAudioBridge?.getTrackLevel(card.dataset.trackName)||0;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.width=Math.round(level*100)+"%"});requestAnimationFrame(tickMeters)}
+function tickMeters(){ $(".lc-strip").forEach(card=>{const level=window.SaeidLiveAudioBridge?.getTrackLevel(card.dataset.trackName)||0;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.height=Math.round(level*100)+"%"});requestAnimationFrame(tickMeters)}
 requestAnimationFrame(tickMeters);
 })();
