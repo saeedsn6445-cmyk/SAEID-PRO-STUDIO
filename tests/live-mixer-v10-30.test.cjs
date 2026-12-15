@@ -27,3 +27,12 @@ assert.match(mixer, /linear-gradient\(145deg,#191a1b/);
 assert.match(mixer, /#e0ad4e/);
 assert.match(mixer, /bar.style.height/);
 console.log('PASS V10.32 graphite-and-amber hardware console presentation');
+
+// V10.35: pre-EQ input trim and true per-channel peak/RMS metering are wired to the audio graph.
+assert.match(html, /trimGain\.gain\.value=Math\.pow\(10/);
+assert.match(html, /trimGain\.connect\(gain\)/);
+assert.match(html, /set\(chain\.trimGain,"gain"/);
+assert.match(html, /getTrackMeter\(name\)/);
+assert.match(mixer, /INPUT TRIM · PRE EQ/);
+assert.match(mixer, /getTrackMeter/);
+console.log("PASS V10.35 per-channel pre-EQ trim and peak/RMS meters");
