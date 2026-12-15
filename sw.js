@@ -1,4 +1,4 @@
-const CACHE = 'saeid-pro-studio-v10-m28';
+const CACHE = 'saeid-pro-studio-v10-m29';
 const CORE = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './audio-engine-v10.js', './sample-editing-engine-v10-23.js',
@@ -10,7 +10,8 @@ const CORE = [
   './src/audio/loop-launcher-ui-v10-18.js',
   './src/audio/drum-sample-bank-ui-v10-20.js',
   './src/audio/instrument-lab-v10-25.js',
-  './src/audio/live-console-v10-27.js'
+  './src/audio/live-console-v10-27.js',
+  './src/audio/performance-deck-v10-29.js'
 ];
 
 self.addEventListener('install', event => {
