@@ -1,0 +1,13 @@
+const fs=require("node:fs");const assert=require("node:assert/strict");
+const source=fs.readFileSync("src/audio/instrument-lab-v10-25.js","utf8");
+assert.match(source,/const patches=/);
+for(const patch of ["warm-pad","analog-lead","plucked","sub-bass","digital-keys","organ"])assert.ok(source.includes('"'+patch+'"'),"missing patch "+patch);
+assert.match(source,/function noteOn\(/);
+assert.match(source,/function noteOff\(/);
+assert.match(source,/createMediaStreamDestination/);
+assert.match(source,/SaeidStudioRecordingBridge\?\.addRecording/);
+assert.match(source,/decodeAudioData/);
+assert.match(source,/data-go="instruments"/);
+assert.match(source,/MIDI NOTE RANGE/);
+assert.match(source,/visibilitychange/);
+console.log("Instrument Lab V10.25 checks passed");
