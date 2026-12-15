@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
 const cap = JSON.parse(fs.readFileSync('capacitor.config.json', 'utf8'));
-assert.equal(pkg.version, '10.35.0');
+assert.equal(pkg.version, '10.36.0');
 assert.equal(manifest.version, pkg.version);
 assert.equal(cap.appId, 'com.saeed.prostudio');
 assert.equal(cap.webDir, 'www');
