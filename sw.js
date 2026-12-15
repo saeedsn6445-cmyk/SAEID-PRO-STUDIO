@@ -1,4 +1,4 @@
-const CACHE = 'saeid-pro-studio-v10-m33';
+const CACHE = 'saeid-pro-studio-v10-m34';
 const CORE = [
   './', './index.html', './manifest.webmanifest', './icon.svg',
   './audio-engine-v10.js', './sample-editing-engine-v10-23.js',
