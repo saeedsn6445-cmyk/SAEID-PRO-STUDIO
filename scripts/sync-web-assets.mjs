@@ -17,7 +17,8 @@ const audioModules = [
   'loop-launcher-ui-v10-18.js',
   'drum-sample-bank-ui-v10-20.js',
   'instrument-lab-v10-25.js',
-  'live-console-v10-27.js'
+  'live-console-v10-27.js',
+  'performance-deck-v10-29.js'
 ];
 
 await rm('www', { recursive: true, force: true });
