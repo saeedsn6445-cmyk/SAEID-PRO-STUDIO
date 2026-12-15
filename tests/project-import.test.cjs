@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const source = fs.readFileSync('index.html', 'utf8');
 const fn = source.slice(source.indexOf('async function importProjectData'), source.indexOf('$("projectfile").onchange'));
 assert.match(fn, /d\.version!==undefined&&Number\(d\.version\)!==10/);
-assert.match(fn, /d\.tracks\.length>64/);
+assert.match(fn, /d\.tracks\.length>trackCapacity\(\)/);
 assert.match(fn, /normalizeGrid\(d\.pattern,8,pattern\)/);
 assert.match(fn, /normalizeGrid\(d\.notes,8,notes\)/);
 assert.ok(fn.indexOf('await decodeBase64Wav') < fn.indexOf('pattern=nextPattern'), 'audio must decode before project state is committed');
