@@ -47,6 +47,8 @@ jobs:
           mkdir -p public
           cp -R index.html manifest.webmanifest sw.js icon.svg audio-engine-v10.js sample-editing-engine-v10-23.js src public/
           touch public/.nojekyll
+          sed -i "s/^const CACHE = .*/const CACHE = 'saeid-pro-studio-${GITHUB_SHA}';/" public/sw.js
+          node --check public/sw.js
 
       - name: بارگذاری نسخه آنلاین
         uses: actions/upload-pages-artifact@v3
