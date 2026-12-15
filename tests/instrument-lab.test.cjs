@@ -11,5 +11,5 @@ assert.match(source,/dataset.go="instruments"/);
 assert.match(source,/MIDI NOTE RANGE/);
 assert.match(source,/visibilitychange/);
 console.log("Instrument Lab V10.25 checks passed");
-assert.match(source,/outputDest=c\.createMediaStreamDestination\(\)/);
+assert.match(source,/state\.outputDest=c\.createMediaStreamDestination\(\)/);
 assert.match(source,/connectInstrumentStream\(state\.outputDest\.stream\)/);
