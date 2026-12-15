@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0d12"><meta name="description" content="استودیوی مستقل ساخت بیت، ضبط، تایم‌لاین چندترک و اتوماسیون موسیقی"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>SAEID PRO STUDIO — V10.25 Studio Edition</title>
+<meta name="theme-color" content="#0b0d12"><meta name="description" content="استودیوی مستقل ساخت بیت، ضبط، تایم‌لاین چندترک و اتوماسیون موسیقی"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>SAEID PRO STUDIO — V10.26 Studio Edition</title>
 <style>
 :root{--bg:#0b0d12;--panel:#121722;--panel2:#171e2b;--line:#273143;--txt:#eef2f8;--muted:#8c98aa;--cyan:#39d7d0;--purple:#9a7cff;--orange:#ffad5c;--red:#ff667d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% -10%,#1b2840 0,transparent 35%),var(--bg);color:var(--txt);font:14px/1.6 system-ui,Tahoma,Arial}
@@ -57,9 +57,105 @@ footer{text-align:center;color:#68758a;padding:22px;font-size:11px}
 .drum-sample-actions button{flex:1;padding:7px 8px;font-size:11px}
 .drum-sample-note{display:block;margin-top:10px;line-height:1.7}
 @media(max-width:850px){.recording-item{grid-template-columns:1fr}.recording-details{grid-template-columns:1fr 1fr}.recording-actions button{flex:1}.drum-sample-pads{grid-template-columns:1fr}}
-.drum-sample-editor{margin-top:8px;padding:9px 10px;background:#0d1420;border:1px solid var(--line);border-radius:10px}.drum-sample-editor summary{cursor:pointer;color:var(--cyan);font-weight:700}.sample-edit-control{display:grid;grid-template-columns:minmax(105px,145px) minmax(100px,1fr);align-items:center;gap:10px;margin-top:8px;color:var(--muted);font-size:12px}.sample-edit-control input{width:100%;accent-color:var(--purple)}.drum-sample-editor[open]{border-color:#3a526a}.recording-console{margin:12px 0;padding:13px;border:1px solid #33445b;border-radius:13px;background:linear-gradient(145deg,#101a29,#0c131d)}.recording-console-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.recording-console-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end}.recording-console-grid label{display:grid;gap:5px;color:var(--muted);font-size:11px}.recording-console-grid .textinput{width:100%;min-width:0}.recording-monitor{display:flex!important;align-items:center;gap:7px;flex-wrap:wrap}.recording-monitor small{flex-basis:100%}.recording-console-grid button{min-height:38px}.recording-console>small{display:block;margin-top:10px;line-height:1.6}@media(max-width:850px){.recording-console-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+.drum-sample-editor{margin-top:8px;padding:9px 10px;background:#0d1420;border:1px solid var(--line);border-radius:10px}.drum-sample-editor summary{cursor:pointer;color:var(--cyan);font-weight:700}.sample-edit-control{display:grid;grid-template-columns:minmax(105px,145px) minmax(100px,1fr);align-items:center;gap:10px;margin-top:8px;color:var(--muted);font-size:12px}.sample-edit-control input{width:100%;accent-color:var(--purple)}.drum-sample-editor[open]{border-color:#3a526a}.recording-console{margin:12px 0;padding:13px;border:1px solid #33445b;border-radius:13px;background:linear-gradient(145deg,#101a29,#0c131d)}.recording-console-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.recording-console-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end}.recording-console-grid label{display:grid;gap:5px;color:var(--muted);font-size:11px}.recording-console-grid .textinput{width:100%;min-width:0}.recording-monitor{display:flex!important;align-items:center;gap:7px;flex-wrap:wrap}.recording-monitor small{flex-basis:100%}.recording-console-grid button{min-height:38px}.recording-console>small{display:block;margin-top:10px;line-height:1.6}@media(max-width:850px){.recording-console-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* V10.26 · Signature console interface */
+:root{--bg:#080b11;--panel:#111925;--panel2:#172233;--line:#28384c;--txt:#f3f6fb;--muted:#91a0b4;--cyan:#45e0d0;--purple:#9b83ff;--orange:#ffbd70;--red:#ff667d;--glass:rgba(17,25,37,.92)}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{background:radial-gradient(ellipse at 82% -12%,rgba(51,112,150,.22),transparent 36%),radial-gradient(ellipse at 8% 28%,rgba(89,59,157,.12),transparent 32%),#080b11;letter-spacing:.01em}
+header{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,2fr);align-items:center;padding:12px clamp(12px,2vw,28px);gap:18px;background:rgba(7,10,16,.91);border-bottom:1px solid rgba(69,224,208,.18);box-shadow:0 12px 40px #0006}
+.brand{min-width:0}.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#53ead8,#6474f5 72%,#a078f7);box-shadow:0 0 28px #4bdac044;font-size:20px}.brand h1{font-size:clamp(16px,1.5vw,21px);letter-spacing:.07em}.brand small{display:block;font-size:11px;line-height:1.6}
+.toolbar{display:grid;grid-template-columns:auto repeat(5,minmax(78px,auto));gap:7px;justify-content:end;align-items:center}
+.transport{padding:5px;background:#111b29;border:1px solid #2b3a50;border-radius:13px}
+.transport button{min-height:40px;padding:8px 12px;border-radius:9px}
+.toolbar>label{display:flex;align-items:center;gap:6px;white-space:nowrap;color:#aab8ca;font-size:11px}
+.toolbar .field{width:68px;min-height:39px}
+.toolbar select.field{width:92px}
+.toolbar>button{min-height:39px;padding:7px 10px;font-size:11px}
+button{transition:transform .16s ease,border-color .16s ease,filter .16s ease;box-shadow:0 3px 10px #0002}
+button:active{transform:translateY(1px) scale(.985)}
+button.primary{background:linear-gradient(115deg,#087e80,#245ca3 65%,#684eb5);box-shadow:0 5px 18px #167d9160}
+button.danger{background:linear-gradient(130deg,#381b2b,#211925);border-color:#67374c}
+main{max-width:1680px;padding:22px clamp(12px,2vw,28px);grid-template-columns:244px minmax(0,1fr);gap:18px}
+.side,.panel{background:linear-gradient(155deg,rgba(23,33,49,.97),rgba(12,18,28,.98));border:1px solid rgba(112,139,174,.19);border-radius:18px;box-shadow:0 14px 36px #0003,inset 0 1px #ffffff08}
+.side{padding:16px;top:94px}
+.side h3{font-size:13px;color:#c6d5e8;letter-spacing:.04em}
+.nav{gap:6px}
+.nav button{position:relative;text-align:right;padding:11px 12px;border-radius:11px;border:1px solid transparent;color:#aebbd0;background:rgba(255,255,255,.018);font-size:12px}
+.nav button:before{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-radius:3px;background:#65748b;box-shadow:0 0 0 4px #65748b16}
+.nav button.active{background:linear-gradient(100deg,#123b43,#1b2942);border-color:#3bd7ce55;color:#f2ffff;box-shadow:inset -3px 0 #48e1d3,0 6px 18px #0003}
+.nav button.active:before{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.side .hint{font-size:11px;line-height:1.9;padding-top:14px;border-top:1px solid #ffffff12}
+.content{gap:18px}
+.panel{padding:clamp(13px,1.5vw,22px);scroll-margin-top:112px;overflow:hidden}
+.panelhead{padding-bottom:12px;border-bottom:1px solid #ffffff12;margin-bottom:16px}
+.panelhead h2{font-size:clamp(14px,1.3vw,17px);letter-spacing:.01em}
+.panelhead p{font-size:11px;line-height:1.8}
+.panelhead h2:before{content:"";display:inline-block;width:4px;height:18px;margin-left:9px;vertical-align:-4px;border-radius:5px;background:linear-gradient(var(--cyan),var(--purple));box-shadow:0 0 12px #45e0d055}
+.controls{gap:9px}
+.controls label{display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid #ffffff0d;border-radius:9px;background:#080e18a8}
+select,.textinput,.field{border-color:#34465e;background:#0a111c;color:#edf5ff}
+select:focus,input:focus{outline:1px solid #45e0d0;outline-offset:1px}
+.pattern-launcher,.recording-library,.loop-launcher,.drum-sample-bank,.recording-console{border-radius:15px;border-color:#35475e;background:linear-gradient(145deg,#101b2a,#0a111b)}
+.pattern-pad,.loop-pad,.drum-sample-pad,.recording-item{border-radius:12px;background:linear-gradient(145deg,#172438,#101925);border-color:#34455c}
+.pattern-pad{min-height:52px}.pattern-pad.active{box-shadow:0 0 20px #45e0d02c,inset 0 0 0 1px var(--cyan)}
+.sequencer{padding:12px;border:1px solid #ffffff10;border-radius:14px;background:#080e17;gap:5px}
+.step{height:32px;border-radius:7px;background:linear-gradient(145deg,#1a2638,#111a27)}
+.step.on{background:linear-gradient(145deg,#55e5d5,#238fa8);box-shadow:0 0 14px #39d7d066}
+.rollwrap{border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(145deg,#0b111c,#080d15);padding:10px}
+.piano{min-width:760px}.key{height:29px;font-size:11px}.cell{height:29px;background:#101a28;border-color:#27364a}.cell.blackkey{background:#080e18}.cell.note{background:linear-gradient(110deg,#8b70ff,#42c4db);box-shadow:0 0 12px #6d79ff44}
+.mixer{gap:12px}.channel{border-radius:14px;background:linear-gradient(160deg,#172337,#0a111c);border-color:#35465d;box-shadow:inset 0 1px #ffffff0a}
+.channel b{letter-spacing:.05em}.meter{height:128px;width:18px;background:#070c13;border:1px solid #33445a}
+.track{border-color:#ffffff12}.timeline-lane{border-radius:12px;background:repeating-linear-gradient(90deg,#0a111c 0,#0a111c calc(12.5% - 1px),#2c3b50 calc(12.5% - 1px),#2c3b50 12.5%)}
+.audio-clip{background:linear-gradient(120deg,#124d56,#283e72);border-color:#4be0d4}
+.auto-wrap{border-radius:14px;background:#080e17}
+.pill{padding:5px 10px;border:1px solid #42d9d044;background:#103139;color:#67eadd;letter-spacing:.04em}
+.notice{background:#0b1420;border-color:#35475e;line-height:1.9}
+footer{padding:28px 12px;color:#77879d;letter-spacing:.12em}
+@media(max-width:1100px){header{grid-template-columns:1fr}.toolbar{grid-template-columns:repeat(5,minmax(0,1fr));justify-content:stretch}.transport{grid-column:span 2;justify-content:center}.toolbar>label{justify-content:center}.toolbar>button{white-space:nowrap}main{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:850px){
+ html{scroll-padding-top:150px}
+ header{position:sticky;top:0;padding:9px 11px 10px;gap:8px;align-items:stretch}
+ .brand{gap:9px}.logo{width:40px;height:40px;border-radius:13px;font-size:16px}.brand h1{font-size:15px}.brand small{font-size:10px}
+ .toolbar{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 0 5px;scrollbar-width:thin}
+ .toolbar::-webkit-scrollbar{height:3px}.toolbar::-webkit-scrollbar-thumb{background:#40516a;border-radius:5px}
+ .transport{flex:0 0 auto;gap:4px}.transport button{min-height:36px;padding:6px 9px;font-size:11px}
+ .toolbar>label{flex:0 0 auto;font-size:10px;padding:4px 6px}
+ .toolbar .field{width:58px;min-height:35px;padding:5px}.toolbar select.field{width:82px}
+ .toolbar>button{flex:0 0 auto;min-height:35px;font-size:10px;padding:6px 9px}
+ main{display:flex;flex-direction:column;gap:11px;padding:10px 9px 28px}
+ .side{position:sticky;top:0;z-index:3;padding:8px;border-radius:13px;background:rgba(13,20,31,.96);backdrop-filter:blur(16px)}
+ .side h3,.side .hint,.side>div:last-child{display:none}
+ .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;white-space:nowrap;font-size:10px;padding:9px 10px;border-radius:9px}
+ .nav button:before{width:6px;height:6px;margin-left:6px}
+ .content{gap:11px}
+ .panel{padding:13px 11px;border-radius:15px;scroll-margin-top:152px}
+ .panelhead{align-items:flex-start;gap:8px;margin-bottom:12px;padding-bottom:10px}
+ .panelhead h2{font-size:14px}.panelhead p{font-size:10px}
+ .panelhead .controls{justify-content:flex-start}
+ .controls{gap:6px}.controls label{font-size:10px;padding:4px 6px}
+ .pattern-pads{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .pattern-pad{min-height:43px;padding:6px;font-size:11px}
+ .sequencer{padding:8px;grid-template-columns:66px repeat(256,22px);gap:4px}
+ .step{height:28px}
+ .rollwrap{padding:7px}.piano{min-width:760px}
+ .recording-console-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .recording-console-grid label{font-size:10px}
+ .mixer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .channel{padding:10px 8px}
+ .loop-pads{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .track{gap:8px}
+ .timeline-ruler,.timeline-track{grid-template-columns:1fr}
+ .timeline-meta{padding:7px 0}
+ .recording-details{grid-template-columns:1fr 1fr}
+ footer{padding-bottom:30px}
+}
+@media(max-width:390px){.brand small{max-width:260px}.recording-console-grid{grid-template-columns:1fr}.panel{padding:11px 9px}.transport button{padding:6px 7px}.nav button{padding:8px 9px}}
+
+</style></head>
 <body>
-<header><div class="brand"><div class="logo">SP</div><div><h1>SAEID PRO STUDIO</h1><small>استودیوی تولید بیت، ضبط و تنظیم · V10 Studio Edition</small></div></div>
+<header><div class="brand"><div class="logo">SP</div><div><h1>SAEID PRO STUDIO</h1><small>استودیوی تولید بیت، ضبط و تنظیم · V10.26 Studio Edition</small></div></div>
 <div class="toolbar"><div class="transport"><button id="play" class="primary">▶ پخش</button><button id="stop">■ توقف</button><button id="record" class="danger">● ضبط</button></div><label>سرعت <input id="bpm" class="field" type="number" min="50" max="220" value="150"></label><label>لوپ <select id="loopBars" class="field"><option value="1">۱ میزان</option><option value="2">۲ میزان</option><option value="4" selected>۴ میزان</option><option value="8">۸ میزان</option><option value="16">۱۶ میزان · ۲۵۶ استپ</option></select></label><label>گام <select id="key"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B</option><option>F#</option><option>C#</option></select></label><button id="save">ذخیره پروژه</button><button id="load">بازکردن</button><button id="export" class="primary">خروجی WAV</button><button id="exportMidi">خروجی MIDI</button><input id="projectfile" type="file" accept=".json,application/json" hidden></div></header>
 <main><aside class="side"><h3>بخش‌های استودیو</h3><div class="nav"><button class="active" data-go="beat">درام ماشین</button><button data-go="roll">پیانو رول</button><button data-go="harmony">هماهنگی سازها</button><button data-go="automation">اتوماسیون</button><button data-go="tracks">ترک‌ها و ضبط</button><button data-go="recordingLibrary">کتابخانه ضبط‌ها</button><button data-go="mixer">میکسر و افکت</button></div><div class="hint">V10 · پترن‌ساز Afrobeat افغانستان، Afro Drill، Trap و UK Drill؛ پشتیبان خودکار الگو، نت‌ها، اتوماسیون و تنظیمات در همین مرورگر. برای نگهداری فایل‌های صوتی و ترک‌ها، «ذخیره پروژه» را بزن. ضبط میکروفون به HTTPS و اجازه مرورگر نیاز دارد.</div><div style="margin-top:15px"><span class="pill">LOCAL PROJECT</span></div></aside>
 <section class="content">
@@ -68,7 +164,7 @@ footer{text-align:center;color:#68758a;padding:22px;font-size:11px}
 <section class="panel" id="harmony"><div class="panelhead"><div><h2>هماهنگی هوشمند لاین‌ها · V10.25</h2><p>هماهنگ‌سازی نت‌های بیس با گام پروژه؛ بدون تغییر BPM، طول نت یا زمان‌بندی</p></div><span class="pill">OFFLINE MIDI ENGINE</span></div><div class="controls"><label>حالت <select id="harmonyMode"><option value="semi">نیمه‌خودکار · پیش‌نمایش و تأیید</option><option value="auto">خودکار · اعمال مستقیم</option><option value="manual">دستی · بدون تغییر</option></select></label><label>گام <select id="harmonyScale"><option value="minor">مینور</option><option value="major">ماژور</option><option value="dorian">دورین</option><option value="phrygian">فریژین</option><option value="lydian">لیدین</option><option value="mixolydian">میکسولیدین</option><option value="harmonicMinor">مینور هارمونیک</option><option value="pentatonicMinor">پنتاتونیک مینور</option><option value="pentatonicMajor">پنتاتونیک ماژور</option></select></label><button id="harmonyAnalyze" class="primary">تحلیل و هماهنگ‌سازی</button><button id="harmonyApply">اعمال پیش‌نمایش</button><button id="harmonyReset" class="danger">بازنشانی بیس</button></div><div id="harmonyReport" class="notice" style="margin-top:12px">حالت نیمه‌خودکار امن است: ابتدا تغییر نت‌ها را بررسی کن و سپس اعمال کن.</div></section><section class="panel" id="automation"><div class="panelhead"><div><h2>اتوماسیون پیشرفته</h2><p>ساخت منحنی پارامترها با نقاط قابل‌کشیدن، حذف و درون‌یابی</p></div><span class="pill" id="autoRange">LOOP SYNC · UP TO 16 BAR</span></div><div class="auto-toolbar"><label>پارامتر <select id="autoParam"><option value="master">ولوم مستر</option><option value="reverb">مقدار Reverb</option><option value="delay">مقدار Delay</option><option value="trackGain">ولوم ترک انتخابی</option><option value="trackPan">پن ترک انتخابی</option></select></label><label>ترک <select id="autoTrack"><option value="0">اولین ترک صوتی</option></select></label><label>منحنی <select id="autoCurve"><option value="linear">خطی</option><option value="hold">پله‌ای</option><option value="smooth">نرم</option></select></label><button id="autoAdd" class="primary">افزودن نقطه</button><button id="autoReset">بازنشانی منحنی</button><button id="autoClear" class="danger">پاک‌کردن نقاط</button></div><div class="auto-wrap"><canvas id="autoCanvas" class="auto-canvas" width="1200" height="440" aria-label="ویرایشگر منحنی اتوماسیون"></canvas></div><div class="auto-help">روی نمودار لمس کن تا نقطه اضافه شود؛ نقطه‌ها را بکش تا زمان و مقدار تغییر کند. کلیک راست روی نقطه آن را حذف می‌کند. زمان‌بندی بر اساس طول لوپ انتخاب‌شده است و هنگام پخش روی پارامتر انتخاب‌شده اعمال می‌شود.</div><div id="autoPoints" class="auto-points"></div></section>
 <section class="panel" id="tracks"><div class="panelhead"><div><h2>ترک‌ها · ضبط و واردکردن صدا</h2><p>ضبط میکروفون یا واردکردن فایل صوتی و پخش هم‌زمان</p></div><div class="controls"><button id="addtrack">افزودن ترک صوتی</button><label class="primary" style="padding:8px 12px;border-radius:9px;cursor:pointer">ورود فایل صوتی<input id="audiofile" type="file" accept="audio/*" hidden></label></div></div><div class="recording-console" id="recordingConsole"><div class="recording-console-head"><b>کنسول ضبط حرفه‌ای</b><span class="muted">ورودی میکروفون · کیفیت ضبط · مانیتورینگ</span></div><div class="recording-console-grid"><label>ورودی میکروفون<select id="recordingInput" class="textinput"><option value="">ورودی پیش‌فرض دستگاه</option></select></label><label>نوع ضبط<select id="recordingCaptureMode" class="textinput"><option value="mix" selected>میکس کامل · بیت + وکال + صداهای استودیو</option><option value="mic">فقط میکروفون · صدای جداگانه</option></select></label><label>حالت ورودی<select id="recordingMode" class="textinput"><option value="raw" selected>استودیو خام · بدون پردازش خودکار</option><option value="processed">پردازش سیستم · حذف نویز و اکو</option></select></label><label>کیفیت ضبط<select id="recordingBitrate" class="textinput"><option value="128000">128 kbps</option><option value="192000" selected>192 kbps</option><option value="256000">256 kbps</option><option value="320000">320 kbps</option></select></label><label>شمارش قبل ضبط<select id="recordingCountIn" class="textinput"><option value="0">بدون شمارش</option><option value="1">۱ میزان</option><option value="2">۲ میزان</option></select></label><label class="recording-monitor"><input id="recordingMonitor" type="checkbox"> مانیتورینگ زنده ورودی <small>برای جلوگیری از فیدبک، هدفون استفاده کن.</small></label><button id="refreshRecordingInputs" type="button">بازخوانی ورودی‌ها</button></div><small id="recordingConsoleStatus" class="muted">حالت خام برای حفظ صدای طبیعی انتخاب شده است؛ کیفیت واقعی به میکروفون و دستگاه ضبط وابسته است.</small></div><div id="tracklist"></div><div class="recording-library" id="recordingLibrary"><div class="recording-library-head"><div><b>کتابخانه مرکزی ضبط‌ها</b><div class="muted" style="font-size:11px">ذخیره آفلاین، نام‌گذاری، دسته‌بندی، پخش و افزودن دوباره به تایم‌لاین</div></div><div class="controls"><button id="importRecording">واردکردن فایل صوتی</button><input id="recordingImportFile" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" hidden><small id="recordingImportStatus" class="muted"></small><button id="refreshRecordings">به‌روزرسانی</button></div></div><div id="recordingList" class="recording-library-list"><p class="muted">در حال بارگذاری کتابخانه ضبط‌ها…</p></div></div><section class="loop-launcher" id="loopLauncher"><div class="recording-library-head"><div><b>لانچر لوپ صوتی · ۸ پد</b><div class="muted" style="font-size:11px">لوپ‌ها را از کتابخانه ضبط‌ها انتخاب کن؛ پیش‌نمایش تکرارشونده و افزودن به تایم‌لاین</div></div><button id="refreshLoopPads">به‌روزرسانی لوپ‌ها</button></div><div id="loopPads" class="loop-pads"><p class="muted">در حال بارگذاری لوپ‌ها…</p></div><p class="muted" style="font-size:11px;margin:10px 0 0">پخش تکرارشونده با سرعت اصلی فایل است؛ تطبیق تمپو بدون تغییر کوک در مرحله پردازش زمان توسعه داده می‌شود.</p></section><div class="notice">کلیپ‌ها را در تایم‌لاین بکش تا جابه‌جا شوند؛ شروع، برش ابتدا و انتها، Gain و Pan هر ترک قابل تنظیم است. ضبط میکروفون از دکمه «ضبط» بالای صفحه آغاز می‌شود. مرورگر هنگام اولین ضبط اجازه دسترسی به میکروفون می‌خواهد. فایل‌های واردشده و ضبط‌شده در خروجی WAV میکس می‌شوند.</div></section>
 <section class="panel" id="mixer"><div class="panelhead"><div><h2>میکسر و افکت‌ها</h2><p>کنترل سطح خروجی، Reverb و Delay</p></div><span class="pill">WEB AUDIO</span></div><div class="mixer" id="mixchannels"></div><div class="grid2" style="margin-top:14px"><div class="channel"><b>Reverb</b><p class="muted">فضاسازی صدای خروجی</p><input id="reverb" type="range" min="0" max="100" value="18"></div><div class="channel"><b>Delay</b><p class="muted">تکرار ریتمیک صدا</p><input id="delay" type="range" min="0" max="100" value="0"></div></div></section>
-</section></main><footer>SAEID PRO STUDIO · V10 Studio Edition · Beat Lab / Afro Studio</footer>
+</section></main><footer>SAEID PRO STUDIO · V10.26 Studio Edition · Beat Lab / Afro Studio</footer>
 <script src="audio-engine-v10.js"></script><script src="sample-editing-engine-v10-23.js"></script>
 <script>
 (()=> {
