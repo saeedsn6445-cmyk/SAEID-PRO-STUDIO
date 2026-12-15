@@ -75,7 +75,7 @@ function mount(){
  $("sp-add-pad").onclick=()=>{const list=banks[activeBank].pads;list.push({name:"PAD "+(list.length+1),note:(list.length?list[list.length-1].note+1:36)%128,color:list.length%8});selectedPad=list.length-1;renderPads();save()};
  $("sp-edit-pad").onclick=()=>editPad(selectedPad);
  $("sp-oct-down").onclick=()=>{baseMidi=Math.max(0,baseMidi-12);renderKeys()};
- $("sp-oct-up").onclick=()=>{baseMidi=Math.min(84,baseMidi+12);renderKeys()};
+ $("sp-oct-up").onclick=()=>{baseMidi=Math.min(80,baseMidi+12);renderKeys()};
  const pcNames=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],blackPcs=new Set([1,3,6,8,10]);
  function renderKeys(){const root=$("sp-keys");root.innerHTML="";const whiteMidi=[],black=[];for(let i=0;i<48;i++){const midi=baseMidi+i,pc=midi%12;if(!blackPcs.has(pc))whiteMidi.push(midi)}
  const width=37;whiteMidi.forEach((midi,i)=>{const k=document.createElement("button");k.type="button";k.className="sp-white";k.textContent=pcNames[midi%12]+(midi%12===0?" "+(Math.floor(midi/12)-1):"");const on=e=>{e.preventDefault();k.classList.add("held");trigger(midi,.78)};const off=e=>{e.preventDefault();k.classList.remove("held");release(midi)};k.addEventListener("pointerdown",on);["pointerup","pointercancel","pointerleave"].forEach(ev=>k.addEventListener(ev,off));root.append(k)});
@@ -86,5 +86,5 @@ function mount(){
  const observer=new MutationObserver(renderLanes);const trackRoot=$("tracklist");if(trackRoot)observer.observe(trackRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});document.addEventListener("input",e=>{if(e.target.closest("#tracklist .track-title"))renderLanes()});
  load();renderBanks();renderPads();renderKeys();renderLanes();
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+function boot(){if($("instruments")){mount();return}const observer=new MutationObserver(()=>{if($("instruments")){observer.disconnect();mount()}});observer.observe(document.body,{childList:true,subtree:true})}\nif(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
