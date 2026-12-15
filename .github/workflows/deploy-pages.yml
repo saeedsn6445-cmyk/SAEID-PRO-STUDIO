@@ -40,7 +40,7 @@ jobs:
         run: |
           touch .nojekyll
           mkdir -p public
-          cp -R index.html manifest.webmanifest sw.js icon.svg audio-engine-v10.js sample-editing-engine-v10-23.js src public/
+          cp -R index.html manifest.webmanifest sw.js icon.svg audio-engine-v10.js sample-editing-engine-v10-23.js src public/\n          touch public/.nojekyll
           cp -R assets public/ 2>/dev/null || true
       - name: بارگذاری نسخه آنلاین
         uses: actions/upload-pages-artifact@v3
