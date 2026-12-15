@@ -57,5 +57,5 @@ assert.match(html, /polarity\.connect\(analyser\)/);
 assert.match(html, /set\(chain\.polarity,"gain",fx\.phaseInvert\?\-1:1\)/);
 assert.match(mixer, /lc-gr/);
 assert.match(html, /reduction:x\.compressor\?\.reduction/);
-assert.match(mixer, /GR \+Math\.abs/);
+assert.match(mixer, /gr\.textContent="GR "\+Math\.abs/);
 console.log("PASS V10.37 phase polarity and compressor gain-reduction metering");
