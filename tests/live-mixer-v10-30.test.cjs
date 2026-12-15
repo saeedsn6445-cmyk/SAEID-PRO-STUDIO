@@ -45,3 +45,7 @@ assert.match(mixer, /setMasterDynamics/);
 assert.match(html, /masterLimiter\.threshold\.setTargetAtTime/);
 assert.match(html, /getMasterDynamics\(\)/);
 console.log("PASS V10.36 dB-calibrated faders and master limiter control");
+
+assert.match(html, /masterGain\.connect\(masterLimiter\)/);
+assert.doesNotMatch(html, /masterGain\.connect\(limiter\)/);
+console.log("PASS V10.36 master limiter graph connection");
