@@ -1,5 +1,5 @@
 {
-  "name": "Saeed SN Pro Studio V10.36",
+  "name": "Saeed SN Pro Studio V10.37",
   "short_name": "Saeed SN",
   "description": "استودیوی حرفه‌ای ساخت بیت، ضبط چندترک، اتوماسیون و میکس آفلاین",
   "lang": "fa",
@@ -17,5 +17,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "10.36.0"
+  "version": "10.37.0"
 }
