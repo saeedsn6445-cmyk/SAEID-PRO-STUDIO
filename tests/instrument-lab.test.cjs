@@ -7,7 +7,7 @@ assert.match(source,/function noteOff\(/);
 assert.match(source,/createMediaStreamDestination/);
 assert.match(source,/SaeidStudioRecordingBridge\?\.addRecording/);
 assert.match(source,/decodeAudioData/);
-assert.match(source,/data-go="instruments"/);
+assert.match(source,/dataset.go="instruments"/);
 assert.match(source,/MIDI NOTE RANGE/);
 assert.match(source,/visibilitychange/);
 console.log("Instrument Lab V10.25 checks passed");
