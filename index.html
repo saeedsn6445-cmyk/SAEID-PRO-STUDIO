@@ -298,11 +298,11 @@ function makeLiveTrackChain(tr,src,gain,pan){
  const amount=Math.max(0,Math.min(100,Number(fx.comp)||0));
  comp.threshold.value=-12-amount*.28;comp.knee.value=8;comp.ratio.value=1+amount*.07;comp.attack.value=.004;comp.release.value=.16;
  const rv=c.createGain(),dl=c.createGain();rv.gain.value=Math.max(0,Math.min(100,Number(fx.reverb)||0))/100*.35;dl.gain.value=Math.max(0,Math.min(100,Number(fx.delay)||0))/100*.3;
- src.connect(gain);gain.connect(low);low.connect(mid);mid.connect(high);high.connect(comp);comp.connect(pan);
+ src.connect(gain);gain.connect(low);low.connect(mid);mid.connect(high);const analyser=c.createAnalyser();analyser.fftSize=256;high.connect(comp);comp.connect(analyser);analyser.connect(pan);
  const route=fx.output==="drums"?(drumGain||dryGain):fx.output==="bass"?(bassGain||dryGain):(audioGain||dryGain);
  pan.connect(route);comp.connect(rv);rv.connect(reverbNode);comp.connect(dl);dl.connect(delayNode);
  pan.pan.value=tr.pan||0;
- return {src,gain,pan,eqLow:low,eqMid:mid,eqHigh:high,compressor:comp,reverbSend:rv,delaySend:dl,trackName:tr.name,route};
+ return {src,gain,pan,eqLow:low,eqMid:mid,eqHigh:high,compressor:comp,analyser,reverbSend:rv,delaySend:dl,trackName:tr.name,route};
 }
 function applyLiveFxToChain(chain,fx){
  if(!chain)return;const c=audio(),now=c.currentTime,amount=Math.max(0,Math.min(100,Number(fx.comp)||0));
@@ -315,7 +315,8 @@ function applyLiveFxToChain(chain,fx){
 window.SaeidLiveAudioBridge={
  setTrackGain(name,value){for(const x of activeAudio)if(x?.trackName===name)x.gain.gain.setTargetAtTime(Math.max(0,Math.min(1.5,Number(value)||0)),audioCtx.currentTime,.015)},
  setTrackPan(name,value){for(const x of activeAudio)if(x?.trackName===name)x.pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,Number(value)||0)),audioCtx.currentTime,.015)},
- setTrackFx(name,fx){for(const x of activeAudio)if(x?.trackName===name)applyLiveFxToChain(x,fx)}
+ setTrackFx(name,fx){for(const x of activeAudio)if(x?.trackName===name)applyLiveFxToChain(x,fx)},
+ getTrackLevel(name){const x=activeAudio.find(v=>v?.trackName===name);if(!x?.analyser)return 0;const data=new Float32Array(x.analyser.fftSize);x.analyser.getFloatTimeDomainData(data);let sum=0;for(const v of data)sum+=v*v;return Math.min(1,Math.sqrt(sum/data.length)*3.2)}
 };
 async function playTrack(tr){if(!tr.buffer||tr.mute||(tracks.some(t=>t.solo)&&!tr.solo))return;const c=audio(),src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner();src.buffer=tr.buffer;gain.gain.value=tr.gain??1;const chain=makeLiveTrackChain(tr,src,gain,pan);const a=Math.max(0,tr.trimStart||0),end=Math.min(tr.duration??tr.buffer.duration,tr.trimEnd??tr.buffer.duration),duration=Math.max(0,end-a);if(duration>0){applyClipFade(gain,c.currentTime,duration,tr.gain??1);previewAudio.push(src);src.onended=()=>{previewAudio=previewAudio.filter(x=>x!==src)};src.start(c.currentTime,a,duration)}}
 function scheduleAudioTracks(t0,elapsed=0){activeAudio=[];const anySolo=tracks.some(t=>t.solo);tracks.forEach((tr,i)=>{if(!tr.buffer||tr.mute||(anySolo&&!tr.solo))return;const c=audio(),src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner();src.buffer=tr.buffer;const chain=makeLiveTrackChain(tr,src,gain,pan);const trimStart=Math.max(0,tr.trimStart||0),trimEnd=Math.min(tr.duration??tr.buffer.duration,tr.trimEnd??tr.buffer.duration),clipDuration=Math.max(0,trimEnd-trimStart),clipStart=Math.max(0,tr.start||0),clipEnd=clipStart+clipDuration;if(clipDuration<=0||elapsed>=clipEnd)return;const passed=Math.max(0,elapsed-clipStart),offset=trimStart+passed,remaining=clipDuration-passed,delay=Math.max(0,clipStart-elapsed);if(remaining>0){applyClipFade(gain,t0+delay,remaining,tr.gain??1);activeAudio[i]={...chain,trackIndex:i};src.onended=()=>{if(activeAudio[i]?.src===src)activeAudio[i]=null};src.start(t0+delay,offset,remaining)}})}

@@ -99,7 +99,7 @@ function refreshTargets(){ensureSelected();for(const el of [target,routeTarget])
 function setSelected(name){selected=name;target.value=name;routeTarget.value=name;renderFx();renderRoute()}
 function strip(row,i){
  const name=rowName(row,i),controls=row.querySelectorAll(".mini-control input"),buttons=rowButtons(row),mute=buttons[0],solo=buttons[1],gain=controls[0],pan=controls[1];
- const card=document.createElement("div");card.className="lc-strip";card.innerHTML='<div class="lc-name"></div><div class="lc-db">PEAK METER</div><div class="lc-meter"><i></i></div><div class="lc-fader-area"><input class="lc-fader" type="range" min="0" max="150" value="100" aria-label="فیدر کانال"></div><div class="lc-value">۱۰۰٪</div><div class="lc-small">PAN · L — C — R</div><input class="lc-pan" type="range" min="-100" max="100" value="0" aria-label="پن کانال"><div class="lc-buttons"><button class="lc-m">M</button><button class="lc-s">S</button></div><button class="lc-fxbtn">بازکردن رک FX</button>';
+ const card=document.createElement("div");card.className="lc-strip";card.dataset.trackName=name;card.innerHTML='<div class="lc-name"></div><div class="lc-db">PEAK METER</div><div class="lc-meter"><i></i></div><div class="lc-fader-area"><input class="lc-fader" type="range" min="0" max="150" value="100" aria-label="فیدر کانال"></div><div class="lc-value">۱۰۰٪</div><div class="lc-small">PAN · L — C — R</div><input class="lc-pan" type="range" min="-100" max="100" value="0" aria-label="پن کانال"><div class="lc-buttons"><button class="lc-m">M</button><button class="lc-s">S</button></div><button class="lc-fxbtn">بازکردن رک FX</button>';
  card.querySelector(".lc-name").textContent=name;card.querySelector(".lc-name").title=name;
  const f=card.querySelector(".lc-fader"),p=card.querySelector(".lc-pan"),v=card.querySelector(".lc-value"),m=card.querySelector(".lc-m"),s=card.querySelector(".lc-s");
  f.value=gain?.value??100;p.value=pan?.value??0;v.textContent=fa(f.value)+"٪";
@@ -152,7 +152,9 @@ function renderRoute(){
 $("#lc-route").addEventListener("change",()=>{if(!selected)return;const fx=get(selected);fx.output=$("#lc-route").value;settings[selected]=fx;save();window.SaeidLiveAudioBridge?.setTrackFx(selected,fx)});
 target.addEventListener("change",()=>setSelected(target.value));routeTarget.addEventListener("change",()=>setSelected(routeTarget.value));
 $("#lc-add").onclick=()=>$("#addtrack")?.click();$("#lc-refresh").onclick=()=>{renderChannels();renderBuses();renderMasterFx()};
-const observer=new MutationObserver(()=>{renderChannels();renderBuses()});const trackRoot=$("#tracklist");if(trackRoot)observer.observe(trackRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+const observer=new MutationObserver(()=>{renderChannels();renderBuses();renderFx();renderRoute()});const trackRoot=$("#tracklist");if(trackRoot)observer.observe(trackRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 document.addEventListener("input",e=>{if(e.target.matches(".track-title")){renderChannels();refreshTargets()}});
 renderChannels();renderBuses();renderMasterFx();renderFx();renderRoute();
+function tickMeters(){ $(".lc-strip").forEach(card=>{const level=window.SaeidLiveAudioBridge?.getTrackLevel(card.dataset.trackName)||0;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.width=Math.round(level*100)+"%"});requestAnimationFrame(tickMeters)}
+requestAnimationFrame(tickMeters);
 })();

@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+const mixer = fs.readFileSync('src/audio/live-console-v10-27.js', 'utf8');
+assert.match(html, /makeLiveTrackChain/);
+assert.match(html, /createBiquadFilter/);
+assert.match(html, /createDynamicsCompressor/);
+assert.match(html, /SaeidLiveAudioBridge/);
+assert.match(html, /getTrackLevel/);
+assert.match(mixer, /CHANNEL INSERTS/);
+assert.match(mixer, /DRUM BUS/);
+assert.match(mixer, /REVERB SEND/);
+assert.match(mixer, /DELAY SEND/);
+assert.match(mixer, /CHANNEL ROUTING MATRIX/);
+assert.match(mixer, /saeid-live-console-fx-v1030/);
+console.log('PASS V10.30 live mixer strips, per-channel EQ/compression, FX sends, bus routing and live metering');
