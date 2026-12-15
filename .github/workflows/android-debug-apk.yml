@@ -102,7 +102,7 @@ jobs:
       - name: بارگذاری APK
         uses: actions/upload-artifact@v4
         with:
-          name: SAEID-PRO-STUDIO-V10.30-debug-apk
+          name: SAEID-PRO-STUDIO-V10.31-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 90
