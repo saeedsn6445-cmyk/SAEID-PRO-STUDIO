@@ -102,7 +102,7 @@ jobs:
       - name: بارگذاری APK
         uses: actions/upload-artifact@v4
         with:
-          name: SAEID-PRO-STUDIO-V10.31-debug-apk
+          name: SAEID-PRO-STUDIO-V10.32-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 90
@@ -112,9 +112,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.release_file.outputs.tag_name }}
-          name: SAEID PRO STUDIO ${{ steps.release_file.outputs.version }} · Monthly Android Build
+          name: Saeed SN Pro Studio ${{ steps.release_file.outputs.version }} · Monthly Android Build
           body: |
-            نسخه ماهانه اندروید SAEID PRO STUDIO.
+            نسخه اندروید Saeed SN Pro Studio V10.32 با بازطراحی کنسول میکس لایو.
             آزمون‌های پروژه و ساخت APK در GitHub Actions اجرا شده‌اند.
           files: release/*.apk
           overwrite_files: true

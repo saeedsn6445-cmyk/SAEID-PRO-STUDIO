@@ -1,8 +1,8 @@
 {
   "name": "saeid-pro-studio",
-  "version": "10.31.0",
+  "version": "10.32.0",
   "private": true,
-  "description": "SAEID PRO STUDIO V10.31 - Persian mobile music workstation with expanded advanced live mixer",
+  "description": "Saeed SN Pro Studio V10.32 - redesigned hardware-style live mixing console and multichannel mobile workstation",
   "scripts": {
     "assets:sync": "node scripts/sync-web-assets.mjs",
     "cap:add:android": "npm run assets:sync && cap add android",
