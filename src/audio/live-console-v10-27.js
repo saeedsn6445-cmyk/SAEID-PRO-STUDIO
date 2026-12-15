@@ -135,12 +135,12 @@ const mixer=$("#mixer");if(!mixer)return;mixer.insertBefore(root,mixer.firstChil
 const bank=$("#lc-bank"),count=$("#lc-count"),target=$("#lc-target"),routeTarget=$("#lc-route-target");
 let selected="",activeView="channels";
 const presets=[
- ["ووکال شفاف",{low:-2,mid:1.5,high:3,comp:48,reverb:12,delay:4,output:"audio"}],
- ["رپ / تراپ",{low:-3,mid:3.5,high:4,comp:72,reverb:8,delay:12,output:"audio"}],
- ["دابل و ادلیب",{low:-1,mid:2,high:5,comp:42,reverb:28,delay:36,output:"audio"}],
- ["درام پانچ",{low:2,mid:0,high:2,comp:64,reverb:0,delay:0,output:"drums"}],
- ["بیس کنترل‌شده",{low:3,mid:-2,high:-1,comp:76,reverb:0,delay:0,output:"bass"}],
- ["ساز و ملودی",{low:0,mid:1,high:2,comp:30,reverb:22,delay:18,output:"audio"}]
+ ["ووکال شفاف",{low:-2,mid:1.5,high:3,threshold:-22,ratio:3.2,attack:8,release:130,reverb:12,delay:4,output:"audio"}],
+ ["رپ / تراپ",{low:-3,mid:3.5,high:4,threshold:-27,ratio:5,attack:4,release:90,reverb:8,delay:12,output:"audio"}],
+ ["دابل و ادلیب",{low:-1,mid:2,high:5,threshold:-20,ratio:2.5,attack:10,release:160,reverb:28,delay:36,output:"audio"}],
+ ["درام پانچ",{low:2,mid:0,high:2,threshold:-18,ratio:4.5,attack:18,release:100,reverb:0,delay:0,output:"drums"}],
+ ["بیس کنترل‌شده",{low:3,mid:-2,high:-1,threshold:-30,ratio:6,attack:15,release:180,reverb:0,delay:0,output:"bass"}],
+ ["ساز و ملودی",{low:0,mid:1,high:2,threshold:-16,ratio:2,attack:20,release:220,reverb:22,delay:18,output:"audio"}]
 ];
 function rows(){return $$("#tracklist .timeline-track")}
 function rowName(row,i){return row.querySelector(".track-title")?.value||("Audio "+(i+1))}
@@ -152,11 +152,11 @@ function refreshTargets(){ensureSelected();for(const el of [target,routeTarget])
 function setSelected(name){selected=name;target.value=name;routeTarget.value=name;renderFx();renderRoute()}
 function strip(row,i){
  const name=rowName(row,i),controls=row.querySelectorAll(".mini-control input"),buttons=rowButtons(row),mute=buttons[0],solo=buttons[1],gain=controls[0],pan=controls[1];
- const card=document.createElement("div");card.className="lc-strip";card.dataset.trackName=name;card.innerHTML='<div class="lc-name"></div><div class="lc-db">PEAK METER</div><div class="lc-meter"><i></i></div><div class="lc-fader-area"><input class="lc-fader" type="range" min="0" max="150" value="100" aria-label="فیدر کانال"></div><div class="lc-value">۱۰۰٪</div><div class="lc-small">PAN · L — C — R</div><input class="lc-pan" type="range" min="-100" max="100" value="0" aria-label="پن کانال"><div class="lc-buttons"><button class="lc-m">M</button><button class="lc-s">S</button></div><button class="lc-fxbtn">بازکردن رک FX</button>';
+ const card=document.createElement("div");card.className="lc-strip";card.dataset.trackName=name;card.innerHTML='<div class="lc-name"></div><div class="lc-db">PEAK METER</div><div class="lc-meter"><i></i></div><div class="lc-fader-area"><input class="lc-fader" type="range" min="-60" max="3.5" step="0.1" value="0" aria-label="فیدر کانال بر حسب دسی‌بل"></div><div class="lc-value">۱۰۰٪</div><div class="lc-small">PAN · L — C — R</div><input class="lc-pan" type="range" min="-100" max="100" value="0" aria-label="پن کانال"><div class="lc-buttons"><button class="lc-m">M</button><button class="lc-s">S</button></div><button class="lc-fxbtn">بازکردن رک FX</button>';
  card.querySelector(".lc-name").textContent=name;card.querySelector(".lc-name").title=name;
  const f=card.querySelector(".lc-fader"),p=card.querySelector(".lc-pan"),v=card.querySelector(".lc-value"),m=card.querySelector(".lc-m"),s=card.querySelector(".lc-s");
- f.value=gain?.value??100;p.value=pan?.value??0;v.textContent=fa(f.value)+"٪";
- f.addEventListener("input",()=>{if(gain){gain.value=f.value;gain.dispatchEvent(new Event("input",{bubbles:true}))}v.textContent=fa(f.value)+"٪"});
+ const gainRatio=Number(gain?.value??100)/100;const currentDb=gainRatio>0?20*Math.log10(gainRatio):-60;f.value=clamp(currentDb,-60,3.5);p.value=pan?.value??0;v.textContent=(Number(f.value)<=-60?"−∞":Number(f.value).toFixed(1))+" dB";
+ f.addEventListener("input",()=>{if(gain){gain.value=Math.round((Number(f.value)<=-60?0:Math.pow(10,Number(f.value)/20))*100);gain.dispatchEvent(new Event("input",{bubbles:true}))}v.textContent=(Number(f.value)<=-60?"−∞":Number(f.value).toFixed(1))+" dB"});
  p.addEventListener("input",()=>{if(pan){pan.value=p.value;pan.dispatchEvent(new Event("input",{bubbles:true}))}});
  if(mute){m.classList.toggle("on",mute.classList.contains("active"));m.onclick=()=>{mute.click();m.classList.toggle("on",mute.classList.contains("active"))}}else m.disabled=true;
  if(solo){s.classList.toggle("on",solo.classList.contains("active"));s.onclick=()=>{solo.click();s.classList.toggle("on",solo.classList.contains("active"))}}else s.disabled=true;
@@ -207,6 +207,8 @@ function renderFx(){
 function renderMasterFx(){
  const box=$("#lc-master-fx");box.innerHTML="";
  [["ریورب اصلی","reverb"],["دیلی اصلی","delay"]].forEach(([name,id])=>{const source=$("#"+id);if(!source)return;const c=document.createElement("div");c.className="lc-control";const lab=document.createElement("label"),span=document.createElement("span"),val=document.createElement("b"),input=document.createElement("input");span.textContent=name;val.textContent=fa(source.value)+"٪";lab.append(span,val);input.type="range";input.min=0;input.max=100;input.value=source.value;input.addEventListener("input",()=>{source.value=input.value;source.dispatchEvent(new Event("input",{bubbles:true}));val.textContent=fa(input.value)+"٪"});c.append(lab,input);box.append(c)});
+ const dynamics=window.SaeidLiveAudioBridge?.getMasterDynamics?.()||{threshold:-8,ratio:12,attack:3,release:180};
+ [["آستانه لیمیتر","threshold",-24,-1,.5," dB"],["نسبت لیمیتر","ratio",2,20,.5,":1"],["حمله لیمیتر","attack",1,50,1," ms"],["رهایی لیمیتر","release",50,500,5," ms"]].forEach(([name,key,min,max,step,unit])=>{const c=document.createElement("div");c.className="lc-control";const lab=document.createElement("label"),span=document.createElement("span"),val=document.createElement("b"),input=document.createElement("input");span.textContent=name;val.textContent=Number(dynamics[key]).toFixed(key==="ratio"?1:0)+unit;lab.append(span,val);input.type="range";input.min=min;input.max=max;input.step=step;input.value=dynamics[key];input.addEventListener("input",()=>{dynamics[key]=Number(input.value);val.textContent=Number(input.value).toFixed(key==="ratio"?1:0)+unit;window.SaeidLiveAudioBridge?.setMasterDynamics?.(dynamics)});c.append(lab,input);box.append(c)});
 }
 function renderRoute(){
  const box=$("#lc-route");box.value=selected?get(selected).output:"audio";
