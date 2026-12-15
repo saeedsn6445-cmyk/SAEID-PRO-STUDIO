@@ -13,3 +13,8 @@ assert.match(source,/visibilitychange/);
 console.log("Instrument Lab V10.25 checks passed");
 assert.match(source,/state\.outputDest=state\.ctx\.createMediaStreamDestination\(\)/);
 assert.match(source,/connectInstrumentStream\(state\.outputDest\.stream\)/);
+
+assert.match(source,/state\.zones\.set\(root/);
+assert.match(source,/state\.zones\.entries\(\)/);
+assert.match(source,/instRootNote/);
+assert.match(source,/instClearZones/);
