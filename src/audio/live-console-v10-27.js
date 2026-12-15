@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.createElement("section");root.id="saeid-live-console";
 const storeKey="saeid-live-console-fx-v1032";
-const defaults=()=>({highpass:25,inputTrim:0,low:0,lowMid:0,mid:0,presence:0,high:0,lowpass:20000,threshold:-18,knee:8,ratio:3,attack:8,release:120,saturation:0,comp:0,reverb:0,delay:0,output:"audio"});
+const defaults=()=>({phaseInvert:false,highpass:25,inputTrim:0,low:0,lowMid:0,mid:0,presence:0,high:0,lowpass:20000,threshold:-18,knee:8,ratio:3,attack:8,release:120,saturation:0,comp:0,reverb:0,delay:0,output:"audio"});
 let settings={};try{settings=JSON.parse(localStorage.getItem(storeKey)||"{}")||{}}catch(_){}
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number(v)||0));
@@ -39,6 +39,7 @@ style.textContent=`
 #saeid-live-console .lc-strip.master{border-color:#bd9146;box-shadow:0 0 16px #c18b3024,inset 0 1px #ffffff20}
 #saeid-live-console .lc-strip .lc-name{width:100%;padding:7px 4px 6px;border:1px solid #5b5140;border-radius:3px;background:linear-gradient(180deg,#151514,#080909);color:#f3e7d0;text-align:center;font-size:10px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em;box-shadow:inset 0 1px 5px #000}
 #saeid-live-console .lc-db{font-size:8px;color:#b9a77f;font-variant-numeric:tabular-nums;letter-spacing:.13em}
+#saeid-live-console .lc-gr{font-size:8px;color:#69d8c8;font-variant-numeric:tabular-nums;letter-spacing:.08em}
 #saeid-live-console .lc-meter{width:9px;height:82px;border-radius:2px;background:repeating-linear-gradient(to top,#262722 0 5px,#111 5px 7px);border:1px solid #5b5546;overflow:hidden;position:relative;box-shadow:inset 0 0 5px #000}
 #saeid-live-console .lc-meter i{position:absolute;bottom:0;left:0;right:0;width:100%;height:0;background:linear-gradient(to top,#46a66c 0 65%,#c7c34d 78%,#e6a23e 91%,#d64c37 100%);transition:height .07s}
 #saeid-live-console .lc-fader-area{height:112px;width:100%;display:flex;justify-content:center;align-items:center;position:relative;border:1px solid #3d3a33;border-radius:4px;background:linear-gradient(90deg,#111 0%,#242320 48%,#111 100%);box-shadow:inset 0 0 7px #000}
@@ -65,6 +66,8 @@ style.textContent=`
 #saeid-live-console .lc-control label b{color:#e8b65b}
 #saeid-live-console .lc-control input{width:100%;accent-color:#d5a64d}
 #saeid-live-console .lc-control select{width:100%;padding:8px;border:1px solid #5a503f;border-radius:4px;background:#141412;color:#f1e7d4}
+#saeid-live-console .lc-phase{padding:10px;border:1px solid #52627c;border-radius:8px;background:linear-gradient(180deg,#24384b,#111c2a);color:#d9e9ff;font-weight:800}
+#saeid-live-console .lc-phase.active{border-color:#ffbd62;background:linear-gradient(180deg,#70491e,#302112);color:#fff0cf;box-shadow:0 0 14px #ffbd6233}
 #saeid-live-console .lc-preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 #saeid-live-console .lc-preset{padding:11px 8px;border:1px solid #534936;border-radius:5px;background:linear-gradient(180deg,#373228,#1b1a16);color:#e8d9bd;font-size:10px;text-align:center;box-shadow:0 2px 3px #0008,inset 0 1px #ffffff10}
 #saeid-live-console .lc-preset:active{border-color:#e2b65f;background:linear-gradient(180deg,#755222,#382914)}
@@ -152,7 +155,7 @@ function refreshTargets(){ensureSelected();for(const el of [target,routeTarget])
 function setSelected(name){selected=name;target.value=name;routeTarget.value=name;renderFx();renderRoute()}
 function strip(row,i){
  const name=rowName(row,i),controls=row.querySelectorAll(".mini-control input"),buttons=rowButtons(row),mute=buttons[0],solo=buttons[1],gain=controls[0],pan=controls[1];
- const card=document.createElement("div");card.className="lc-strip";card.dataset.trackName=name;card.innerHTML='<div class="lc-name"></div><div class="lc-db">PEAK METER</div><div class="lc-meter"><i></i></div><div class="lc-fader-area"><input class="lc-fader" type="range" min="-60" max="3.5" step="0.1" value="0" aria-label="فیدر کانال بر حسب دسی‌بل"></div><div class="lc-value">۱۰۰٪</div><div class="lc-small">PAN · L — C — R</div><input class="lc-pan" type="range" min="-100" max="100" value="0" aria-label="پن کانال"><div class="lc-buttons"><button class="lc-m">M</button><button class="lc-s">S</button></div><button class="lc-fxbtn">بازکردن رک FX</button>';
+ const card=document.createElement("div");card.className="lc-strip";card.dataset.trackName=name;card.innerHTML='<div class="lc-name"></div><div class="lc-db">PEAK METER</div><div class="lc-gr">GR 0.0 dB</div><div class="lc-meter"><i></i></div><div class="lc-fader-area"><input class="lc-fader" type="range" min="-60" max="3.5" step="0.1" value="0" aria-label="فیدر کانال بر حسب دسی‌بل"></div><div class="lc-value">۱۰۰٪</div><div class="lc-small">PAN · L — C — R</div><input class="lc-pan" type="range" min="-100" max="100" value="0" aria-label="پن کانال"><div class="lc-buttons"><button class="lc-m">M</button><button class="lc-s">S</button></div><button class="lc-fxbtn">بازکردن رک FX</button>';
  card.querySelector(".lc-name").textContent=name;card.querySelector(".lc-name").title=name;
  const f=card.querySelector(".lc-fader"),p=card.querySelector(".lc-pan"),v=card.querySelector(".lc-value"),m=card.querySelector(".lc-m"),s=card.querySelector(".lc-s");
  const gainRatio=Number(gain?.value??100)/100;const currentDb=gainRatio>0?20*Math.log10(gainRatio):-60;f.value=clamp(currentDb,-60,3.5);p.value=pan?.value??0;v.textContent=(Number(f.value)<=-60?"−∞":Number(f.value).toFixed(1))+" dB";
@@ -188,6 +191,7 @@ function renderFx(){
  const box=$("#lc-fx-controls");box.innerHTML="";if(!selected){box.innerHTML='<div class="lc-empty">ابتدا یک کانال صوتی بساز.</div>';return}
  const fx=get(selected);
  box.append(control("INPUT TRIM · PRE EQ","inputTrim",-24,24,.5,fx.inputTrim," dB"));
+ const phase=document.createElement("button");phase.type="button";phase.className="lc-phase"+(fx.phaseInvert?" active":"");phase.textContent=fx.phaseInvert?"Ø · قطبیت معکوس":"Ø · قطبیت عادی";phase.setAttribute("aria-pressed",String(!!fx.phaseInvert));phase.onclick=()=>{fx.phaseInvert=!fx.phaseInvert;settings[selected]=fx;save();window.SaeidLiveAudioBridge?.setTrackFx(selected,fx);phase.classList.toggle("active",fx.phaseInvert);phase.textContent=fx.phaseInvert?"Ø · قطبیت معکوس":"Ø · قطبیت عادی";phase.setAttribute("aria-pressed",String(!!fx.phaseInvert))};box.append(phase);
  box.append(control("HIGH-PASS · LOW CUT","highpass",20,1000,5,fx.highpass," Hz"));
  box.append(control("LOW SHELF · 120 Hz","low",-12,12,.5,fx.low," dB"));
  box.append(control("LOW-MID · 250 Hz","lowMid",-12,12,.5,fx.lowMid," dB"));
