@@ -1,8 +1,8 @@
 {
   "name": "saeid-pro-studio",
-  "version": "10.35.0",
+  "version": "10.36.0",
   "private": true,
-  "description": "Saeed SN Pro Studio V10.35 - live console input trim and per-channel peak metering",
+  "description": "Saeed SN Pro Studio V10.36 - logarithmic channel faders, master limiter controls and live metering",
   "scripts": {
     "assets:sync": "node scripts/sync-web-assets.mjs",
     "cap:add:android": "npm run assets:sync && cap add android",
