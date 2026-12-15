@@ -49,3 +49,11 @@ console.log("PASS V10.36 dB-calibrated faders and master limiter control");
 assert.match(html, /masterGain\.connect\(masterLimiter\)/);
 assert.doesNotMatch(html, /masterGain\.connect\(limiter\)/);
 console.log("PASS V10.36 master limiter graph connection");
+
+// V10.37: phase polarity switch is connected to the channel audio path and gain-reduction metering reads compressor reduction.
+assert.match(mixer, /phaseInvert\?\-1:1/);
+assert.match(mixer, /polarity\.connect\(analyser\)/);
+assert.match(mixer, /set\(chain\.polarity,"gain",fx\.phaseInvert\?\-1:1\)/);
+assert.match(mixer, /lc-gr/);
+assert.match(html, /reduction:x\.compressor\?\.reduction/);
+console.log("PASS V10.37 phase polarity and compressor gain-reduction metering");
