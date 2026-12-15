@@ -75,7 +75,7 @@ jobs:
         run: npm run android:build:debug
 
       - name: آماده‌سازی فایل نصب ماهانه
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         id: release_file
         run: |
           VERSION=$(node -p "require('./package.json').version")
@@ -95,7 +95,7 @@ jobs:
           retention-days: 90
 
       - name: انتشار لینک نصب ماهانه
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.release_file.outputs.tag_name }}
