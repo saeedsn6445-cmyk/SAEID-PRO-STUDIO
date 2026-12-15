@@ -19,11 +19,11 @@ assert.match(mixer, /COMP THRESHOLD/);
 assert.match(mixer, /COMP RATIO/);
 assert.ok(mixer.includes('SATURATION / DRIVE'));
 assert.match(html, /createWaveShaper/);
-assert.match(mixer, /saeid-live-console-fx-v1031/);
+assert.match(mixer, /saeid-live-console-fx-v1032/);
 console.log('PASS V10.30 live mixer strips, per-channel EQ/compression, FX sends, bus routing and live metering');
 
 assert.match(mixer, /LIVE MIXING CONSOLE/);
-assert.match(mixer, /linear-gradient\\(145deg,#191a1b/);
+assert.match(mixer, /linear-gradient\(145deg,#191a1b/);
 assert.match(mixer, /#e0ad4e/);
 assert.match(mixer, /bar.style.height/);
 console.log('PASS V10.32 graphite-and-amber hardware console presentation');
