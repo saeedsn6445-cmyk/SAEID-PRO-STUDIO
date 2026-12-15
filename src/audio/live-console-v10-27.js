@@ -1,4 +1,4 @@
-/* SAEID PRO STUDIO V10.31 · Advanced Live Mixing Desk / channel processing rack */
+/* SAEID PRO STUDIO V10.34 · Advanced Live Mixing Desk / channel processing rack */
 (()=>{
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -74,9 +74,57 @@ style.textContent=`
 @media(max-width:700px){#saeid-live-console{padding:9px}#saeid-live-console .lc-strip{flex-basis:126px;min-height:325px}#saeid-live-console .lc-buses{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#saeid-live-console .lc-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){#saeid-live-console .lc-fx-grid{grid-template-columns:1fr}}
 `;
+/* V10.34 premium illuminated live-desk override */
+style.textContent += `
+#saeid-live-console{position:relative;padding:clamp(11px,1.5vw,20px);border:1px solid #40516b;border-radius:18px;background:radial-gradient(ellipse at 12% 0%,#31d9ce20,transparent 35%),radial-gradient(ellipse at 88% 5%,#8c6dff1b,transparent 38%),linear-gradient(145deg,#151e2b,#0a1019 72%,#111723);box-shadow:0 24px 70px #000a,inset 0 1px #ffffff18;color:#f2f6ff}
+#saeid-live-console:before{content:"";position:absolute;inset:0 12px auto;height:2px;border-radius:9px;background:linear-gradient(90deg,transparent,#41e4d6 22%,#907cff 52%,#ffbd62 78%,transparent)}
+#saeid-live-console .lc-head{padding:8px 3px 16px;border-color:#34465e}
+#saeid-live-console .lc-brand{font-size:clamp(15px,1.7vw,20px);letter-spacing:.11em;color:#f4f8ff;text-shadow:0 0 22px #4adfd533}
+#saeid-live-console .lc-sub{color:#9aaec6;font-size:11px}
+#saeid-live-console .lc-chip{border:1px solid #344b62;border-radius:7px;background:linear-gradient(180deg,#1b2a3c,#101722);color:#b7c8df}
+#saeid-live-console .lc-chip b{color:#56ead9}
+#saeid-live-console .lc-tabs{padding:14px 0;gap:8px}
+#saeid-live-console .lc-tab{border:1px solid #3a4c65;border-radius:9px;background:linear-gradient(180deg,#26364c,#141e2c);color:#c2d0e2;min-height:39px}
+#saeid-live-console .lc-tab.active{background:linear-gradient(135deg,#15545a,#263e70);border-color:#4be6d6;color:#fff;box-shadow:0 0 0 1px #4be6d633,0 0 22px #39d7d022}
+#saeid-live-console .lc-section{border:1px solid #33455d;border-radius:14px;background:linear-gradient(155deg,#182435,#0c131e);box-shadow:inset 0 1px #ffffff0d,0 12px 26px #0005}
+#saeid-live-console .lc-section-head b{color:#e8f1ff;font-size:12px;letter-spacing:.07em}
+#saeid-live-console .lc-btn{border:1px solid #40546e;border-radius:8px;background:linear-gradient(180deg,#293b53,#131e2d);color:#e5eefb}
+#saeid-live-console .lc-btn.primary{border-color:#49dccc;background:linear-gradient(135deg,#087d82,#285c9b 70%,#654caa);color:white;box-shadow:0 5px 18px #1b9d9a35}
+#saeid-live-console .lc-bank{gap:10px;padding:7px 3px 16px}
+#saeid-live-console .lc-strip{flex-basis:clamp(118px,12vw,148px);min-height:370px;padding:11px 9px 12px;gap:9px;border:1px solid #40516a;border-radius:12px;background:linear-gradient(165deg,#2a3a50,#1b2738 20%,#101925 66%,#0b111a);box-shadow:inset 0 1px #ffffff24,inset 0 -2px #000b,0 12px 25px #0008}
+#saeid-live-console .lc-strip:after{left:10px;right:10px;height:3px;border-radius:9px;background:linear-gradient(90deg,#286d77,#45e6d4,#8b7bff,#e6ad59);box-shadow:0 0 12px #45e6d444}
+#saeid-live-console .lc-strip.master{border-color:#e4b15b;box-shadow:0 0 22px #e4b15b20,inset 0 1px #ffffff24}
+#saeid-live-console .lc-strip .lc-name{padding:8px 5px;border:1px solid #40536c;border-radius:7px;background:linear-gradient(180deg,#111c2a,#080e17);color:#effaff;font-size:11px;letter-spacing:.07em}
+#saeid-live-console .lc-db{color:#7fe9df;font-size:9px}
+#saeid-live-console .lc-meter{height:100px;width:12px;border-radius:4px;border:1px solid #42546c;background:repeating-linear-gradient(to top,#1c2a3b 0 5px,#0b111a 5px 7px);box-shadow:inset 0 0 7px #000}
+#saeid-live-console .lc-meter i{background:linear-gradient(to top,#27c78a 0 62%,#b4df58 78%,#ffbd62 91%,#ff5c71 100%);filter:drop-shadow(0 0 5px #42e8d577)}
+#saeid-live-console .lc-fader-area{height:126px;border:1px solid #34465e;border-radius:8px;background:linear-gradient(90deg,#080e17,#1c2a3d 48%,#080e17);box-shadow:inset 0 0 12px #000}
+#saeid-live-console .lc-fader-area:before{background:repeating-linear-gradient(to bottom,#8fa6c0 0 1px,transparent 1px 9px);opacity:.7}
+#saeid-live-console .lc-fader{accent-color:#48e5d5}
+#saeid-live-console .lc-fader::-webkit-slider-runnable-track{background:linear-gradient(90deg,#52657d,#d3e2ef,#52657d);border-color:#101722}
+#saeid-live-console .lc-fader::-webkit-slider-thumb{border-color:#b8fff4;border-radius:5px;background:linear-gradient(90deg,#287c80,#d9fff8 35%,#478c92 68%,#173c48);box-shadow:0 2px 8px #000d,0 0 10px #42e8d566}
+#saeid-live-console .lc-value{color:#6fe9db;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+#saeid-live-console .lc-small{color:#9eb2ca}
+#saeid-live-console .lc-pan{accent-color:#927cff}
+#saeid-live-console .lc-buttons button{min-width:37px;border:1px solid #40536c;border-radius:7px;background:linear-gradient(180deg,#293b52,#111c2a);color:#dce8f8}
+#saeid-live-console .lc-buttons button.on{border-color:#ffbd62;background:linear-gradient(180deg,#9a6526,#533615);color:#fff7e8;box-shadow:0 0 13px #ffbd6233}
+#saeid-live-console .lc-fxbtn{padding:9px 6px;border:1px solid #5a5b8b;border-radius:8px;background:linear-gradient(135deg,#30315a,#172d43);color:#d9d7ff;font-weight:800}
+#saeid-live-console .lc-bus{border:1px solid #3b506a;border-radius:10px;background:linear-gradient(145deg,#1c2b40,#101722)}
+#saeid-live-console .lc-bus b{color:#e5f0ff}
+#saeid-live-console .lc-bus input,#saeid-live-console .lc-control input{accent-color:#4be3d5}
+#saeid-live-console .lc-control{border:1px solid #3a4d66;border-radius:10px;background:linear-gradient(145deg,#1c2a3d,#101722)}
+#saeid-live-console .lc-control label{color:#c0d0e3}
+#saeid-live-console .lc-control label b{color:#63e7d9}
+#saeid-live-console .lc-control select,#saeid-live-console .lc-fx-target{border:1px solid #40546e;border-radius:8px;background:#0d1724;color:#eaf2ff}
+#saeid-live-console .lc-preset{border:1px solid #465a74;border-radius:9px;background:linear-gradient(145deg,#293a52,#121e2d);color:#e5efff}
+#saeid-live-console .lc-note{color:#9eb0c6;line-height:2}
+#saeid-live-console .lc-empty{color:#9fb4ca}
+@media(max-width:700px){#saeid-live-console .lc-strip{flex-basis:124px;min-height:356px}#saeid-live-console .lc-fader-area{height:116px}}
+`;
+
 document.head.append(style);
 root.innerHTML=`
- <div class="lc-head"><div><div class="lc-brand">SAEID · LIVE MIXING CONSOLE <span style="color:#e4b45c">V10.32</span></div><div class="lc-sub">کنسول زندهٔ چندکاناله · فیدر مستقل · پردازش کانال · مسیردهی باس · افکت‌های ارسال</div></div><div class="lc-status"><span class="lc-chip">CHANNELS <b id="lc-count">۰</b></span><span class="lc-chip">BUS <b>۴</b></span><span class="lc-chip">FX ENGINE <b>ONLINE</b></span></div></div>
+ <div class="lc-head"><div><div class="lc-brand">SAEID · LIVE MIXING CONSOLE <span style="color:#e4b45c">V10.34</span></div><div class="lc-sub">کنسول زندهٔ چندکاناله · فیدر مستقل · پردازش کانال · مسیردهی باس · افکت‌های ارسال</div></div><div class="lc-status"><span class="lc-chip">CHANNELS <b id="lc-count">۰</b></span><span class="lc-chip">BUS <b>۴</b></span><span class="lc-chip">FX ENGINE <b>ONLINE</b></span></div></div>
  <div class="lc-tabs"><button class="lc-tab active" data-view="channels">کانال‌ها</button><button class="lc-tab" data-view="fx">پکیج افکت‌ها</button><button class="lc-tab" data-view="buses">باس و مستر</button><button class="lc-tab" data-view="routing">مسیردهی</button></div>
  <div class="lc-view active" data-panel="channels"><div class="lc-section"><div class="lc-section-head"><b>LIVE CHANNEL STRIPS · فیدرهای مستقل</b><div class="lc-actions"><button class="lc-btn primary" id="lc-add">+ افزودن کانال صوتی</button><button class="lc-btn" id="lc-refresh">همگام‌سازی</button></div></div><div class="lc-bank" id="lc-bank"></div><div class="lc-note">هر ترک صوتی یک استریپ مستقل می‌گیرد؛ کنترل‌های Gain / Pan / Mute / Solo و بازکردن رک پردازش برای هر کانال جداگانه است.</div></div></div>
  <div class="lc-view" data-panel="fx"><div class="lc-section"><div class="lc-section-head"><b>CHANNEL INSERTS · EQ / DYNAMICS / SEND FX</b><select class="lc-fx-target" id="lc-target"></select></div><div id="lc-fx-controls" class="lc-fx-grid"></div></div><div class="lc-section"><div class="lc-section-head"><b>FX PACKAGE LIBRARY · پکیج‌های آماده</b></div><div class="lc-preset-grid" id="lc-presets"></div><p class="lc-note">پکیج‌ها پارامترهای واقعی EQ سه‌باند، کمپرسور، ارسال ریورب/دیلی و خروجی باس را روی کانال انتخاب‌شده اعمال می‌کنند.</p></div></div>
