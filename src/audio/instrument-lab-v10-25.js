@@ -5,7 +5,7 @@
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const state={ctx:null,bus:null,compressor:null,recordDest:null,voices:new Map(),sample:null,sampleName:"",recording:null,patch:"warm-pad",octave:3,velocity:0.82};
+const state={ctx:null,bus:null,compressor:null,recordDest:null,outputDest:null,voices:new Map(),sample:null,sampleName:"",recording:null,patch:"warm-pad",octave:3,velocity:0.82};
 const patches={
  "warm-pad":{label:"پد آنالوگ گرم",wave:"sawtooth",cutoff:1800,res:0.8,attack:.28,decay:.35,sustain:.72,release:1.1,detune:7,sub:.22},
  "analog-lead":{label:"لید آنالوگ",wave:"sawtooth",cutoff:5200,res:3.2,attack:.008,decay:.16,sustain:.68,release:.18,detune:8,sub:.08},
