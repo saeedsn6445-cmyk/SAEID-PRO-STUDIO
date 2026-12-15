@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: android-apk-build-v10-36
+  group: android-apk-build-v10-37
   cancel-in-progress: true
 
 jobs:
