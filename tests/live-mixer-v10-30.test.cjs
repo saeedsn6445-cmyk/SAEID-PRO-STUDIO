@@ -36,3 +36,12 @@ assert.match(html, /getTrackMeter\(name\)/);
 assert.match(mixer, /INPUT TRIM · PRE EQ/);
 assert.match(mixer, /getTrackMeter/);
 console.log("PASS V10.35 per-channel pre-EQ trim and peak/RMS meters");
+
+// V10.36: channel faders are calibrated in dB and master limiter controls reach the audio graph.
+assert.match(mixer, /min="-60" max="3\.5"/);
+assert.match(mixer, /Math\.pow\(10,Number\(f\.value\)\/20\)/);
+assert.match(mixer, /آستانه لیمیتر/);
+assert.match(mixer, /setMasterDynamics/);
+assert.match(html, /masterLimiter\.threshold\.setTargetAtTime/);
+assert.match(html, /getMasterDynamics\(\)/);
+console.log("PASS V10.36 dB-calibrated faders and master limiter control");
