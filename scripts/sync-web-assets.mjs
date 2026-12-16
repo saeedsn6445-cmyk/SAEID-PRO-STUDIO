@@ -2,6 +2,7 @@ import { mkdir, copyFile, rm } from 'node:fs/promises';
 
 const rootFiles = [
   'index.html',
+  'studio-v11.css',
   'audio-engine-v10.js',
   'manifest.webmanifest',
   'icon.svg',
