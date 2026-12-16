@@ -22,9 +22,9 @@ console.log('PASS Android packaging metadata, version alignment, and doctor scri
 assert.ok(fs.existsSync('scripts/ensure-android-microphone.mjs'));
 const workflow = fs.readFileSync('.github/workflows/android-debug-apk.yml', 'utf8');
 assert.match(workflow, /ensure-android-microphone\.mjs/);
-assert.match(sync, /studio-v11\\.css/);
-assert.match(sw, /studio-v11\\.css/);
-assert.match(fs.readFileSync('index.html', 'utf8'), /studio-v11\\.css/);
+assert.match(sync, /studio-v11\.css/);
+assert.match(sw, /studio-v11\.css/);
+assert.match(fs.readFileSync('index.html', 'utf8'), /studio-v11\.css/);
 assert.ok(fs.existsSync('studio-v11.css'));
 console.log('PASS V10.39 workstation stylesheet is linked, cached, and bundled');
 console.log('PASS Android microphone permission build step');
