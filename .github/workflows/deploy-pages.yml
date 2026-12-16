@@ -31,13 +31,14 @@ jobs:
           test -f index.html
           test -f manifest.webmanifest
           test -f sw.js
+          test -f studio-v11.css
           test -f src/audio/live-console-v10-27.js
           test -f src/audio/instrument-lab-v10-25.js
           test -f icon.svg
           node --check sw.js
           node --check src/audio/live-console-v10-27.js
           node --check src/audio/instrument-lab-v10-25.js
-          node -e "const m=require('./package.json'); if(m.version!=='10.38.0') process.exit(1); console.log('Saeed SN Pro Studio',m.version)"
+          node -e "const m=require('./package.json'); if(m.version!=='10.41.0') process.exit(1); console.log('Saeed SN Pro Studio',m.version)"
 
       - name: آماده‌سازی GitHub Pages
         uses: actions/configure-pages@v5
@@ -45,7 +46,7 @@ jobs:
       - name: آماده‌سازی فایل‌های انتشار
         run: |
           mkdir -p public
-          cp -R index.html manifest.webmanifest sw.js icon.svg audio-engine-v10.js sample-editing-engine-v10-23.js src public/
+          cp -R index.html manifest.webmanifest sw.js icon.svg studio-v11.css audio-engine-v10.js sample-editing-engine-v10-23.js src public/
           touch public/.nojekyll
           sed -i "s/^const CACHE = .*/const CACHE = 'saeid-pro-studio-${GITHUB_SHA}';/" public/sw.js
           node --check public/sw.js
