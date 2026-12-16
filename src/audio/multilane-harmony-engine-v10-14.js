@@ -13,7 +13,13 @@ export const SCALE_INTERVALS = Object.freeze({
   mixolydian: [0, 2, 4, 5, 7, 9, 10],
   harmonicMinor: [0, 2, 3, 5, 7, 8, 11],
   pentatonicMajor: [0, 2, 4, 7, 9],
-  pentatonicMinor: [0, 3, 5, 7, 10]
+  pentatonicMinor: [0, 3, 5, 7, 10],
+  // 12-TET approximations of common Iranian/Afghan modal colors.
+  hijaz: [0, 1, 4, 5, 7, 8, 11],
+  bayati: [0, 2, 3, 6, 7, 9, 10],
+  kurdish: [0, 2, 3, 5, 7, 9, 10],
+  persian: [0, 1, 4, 5, 6, 8, 11],
+  harmonicMajor: [0, 2, 4, 5, 7, 8, 11]
 });
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -68,7 +74,7 @@ export function detectKey(notes, preferredScale = 'minor') {
 }
 
 function chordPitchClasses(root, quality = 'triad') {
-  const intervals = quality === 'seventh' ? [0, 4, 7, 10] :
+  const intervals = quality === 'maqam' ? [0, 3, 7] : quality === 'seventh' ? [0, 4, 7, 10] :
     quality === 'sus2' ? [0, 2, 7] :
     quality === 'sus4' ? [0, 5, 7] :
     quality === 'minor' ? [0, 3, 7] : [0, 4, 7];
@@ -95,7 +101,8 @@ function mapLanePitch(note, lane, context) {
     return clamp(target, low, high);
   }
   if (role === 'chords' || role === 'pad') {
-    const pcs = chordPitchClasses(context.root, lane.chordQuality || 'triad');
+    const maqamScale = ['hijaz', 'bayati', 'kurdish', 'persian'].includes(context.scale);
+    const pcs = chordPitchClasses(context.root, lane.chordQuality || (maqamScale ? 'maqam' : 'triad'));
     return nearestChordPitch(note.pitch, pcs, low, high);
   }
   return clamp(nearestScalePitch(note.pitch, context.root, context.scale, low, high), low, high);

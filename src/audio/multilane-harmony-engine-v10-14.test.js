@@ -67,3 +67,17 @@ test('scale membership and persistence round-trip', () => {
   assert.equal(restored.bpm, p.bpm);
   assert.equal(restored.lanes.length, p.lanes.length);
 });
+
+
+test('Iranian and Afghan modal scales are available and preserve timing', async () => {
+  const { SCALE_INTERVALS } = await import('./multilane-harmony-engine-v10-14.js');
+  for (const name of ['hijaz', 'bayati', 'kurdish', 'persian', 'harmonicMajor']) {
+    assert.equal(SCALE_INTERVALS[name].length, 7);
+  }
+  const p = sample();
+  const result = harmonizeLanes(p, { mode: 'auto', root: 2, scale: 'bayati' });
+  assert.equal(result.project.bpm, p.bpm);
+  assert.deepEqual(result.project.lanes[0].notes.map(n => [n.start, n.duration]), p.lanes[0].notes.map(n => [n.start, n.duration]));
+  assert.ok(result.project.lanes[1].notes.every(n => notesInScale(n.pitch, 2, 'bayati')));
+  assert.deepEqual(result.project.lanes[3].notes, p.lanes[3].notes);
+});
