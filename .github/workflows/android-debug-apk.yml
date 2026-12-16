@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: android-apk-build-v10-37
+  group: android-apk-build-v10-38
   cancel-in-progress: true
 
 jobs:
@@ -95,14 +95,14 @@ jobs:
           MONTH=$(date -u +%Y-%m)
           TAG="v${VERSION}-monthly-${MONTH}"
           mkdir -p release
-          cp android/app/build/outputs/apk/debug/*.apk "release/SAEID-PRO-STUDIO-${VERSION}-Android.apk"
+          cp android/app/build/outputs/apk/debug/*.apk "release/Saeed-SN-Pro-Studio-${VERSION}-Android.apk"
           echo "tag_name=${TAG}" >> "$GITHUB_OUTPUT"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: بارگذاری APK
         uses: actions/upload-artifact@v4
         with:
-          name: SAEID-PRO-STUDIO-V10.37-debug-apk
+          name: Saeed-SN-Pro-Studio-V10.38-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 90
@@ -114,7 +114,7 @@ jobs:
           tag_name: ${{ steps.release_file.outputs.tag_name }}
           name: Saeed SN Pro Studio ${{ steps.release_file.outputs.version }} · Monthly Android Build
           body: |
-            نسخه اندروید Saeed SN Pro Studio V10.37 با فیدرهای کالیبره دسی‌بل، کنترل لیمیتر مستر، قطبیت مستقل هر کانال و نمایش کاهش گین کمپرسور.
+            نسخه اندروید Saeed SN Pro Studio V10.38 با فیدرهای کالیبره دسی‌بل، کنترل لیمیتر مستر، قطبیت مستقل هر کانال و نمایش کاهش گین کمپرسور.
             آزمون‌های پروژه و ساخت APK در GitHub Actions اجرا شده‌اند.
           files: release/*.apk
           overwrite_files: true
