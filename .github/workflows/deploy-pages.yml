@@ -37,7 +37,7 @@ jobs:
           node --check sw.js
           node --check src/audio/live-console-v10-27.js
           node --check src/audio/instrument-lab-v10-25.js
-          node -e "const m=require('./package.json'); if(m.version!=='10.28.0') process.exit(1); console.log('SAEID PRO STUDIO',m.version)"
+          node -e "const m=require('./package.json'); if(m.version!=='10.38.0') process.exit(1); console.log('Saeed SN Pro Studio',m.version)"
 
       - name: آماده‌سازی GitHub Pages
         uses: actions/configure-pages@v5
