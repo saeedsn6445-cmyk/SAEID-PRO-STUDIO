@@ -166,9 +166,23 @@ function strip(row,i){
  card.querySelector(".lc-fxbtn").onclick=()=>{setSelected(name);setView("fx")};
  return card;
 }
+function busStrip(key,label,source){
+ if(!source)return null;
+ const card=document.createElement("div");card.className="lc-strip bus"+(key==="master"?" master":"");card.dataset.busKey=key;
+ card.innerHTML='<div class="lc-name"></div><div class="lc-db">BUS OUTPUT</div><div class="lc-gr">LEVEL CONTROL</div><div class="lc-meter"><i></i></div><div class="lc-fader-area"><input class="lc-fader" type="range" min="0" max="100" step="1" aria-label="سطح باس"></div><div class="lc-value"></div><div class="lc-small">OUTPUT LEVEL</div><div class="lc-buttons"><span class="lc-chip">BUS</span></div><button class="lc-fxbtn">کنترل باس و مستر</button>';
+ card.querySelector(".lc-name").textContent=label;
+ const f=card.querySelector(".lc-fader"),v=card.querySelector(".lc-value");
+ f.value=source.value;v.textContent=fa(f.value)+"٪";
+ f.addEventListener("input",()=>{source.value=f.value;source.dispatchEvent(new Event("input",{bubbles:true}));v.textContent=fa(f.value)+"٪"});
+ card.querySelector(".lc-fxbtn").onclick=()=>setView("buses");
+ return card;
+}
 function renderChannels(){
- bank.innerHTML="";const rs=rows();count.textContent=fa(rs.length);
- if(!rs.length){bank.innerHTML='<div class="lc-empty">برای شروع، یک ترک صوتی اضافه کن یا فایل صوتی وارد کن.</div>';refreshTargets();return}
+ bank.innerHTML="";const rs=rows();
+ const busDefs=[["master","MASTER",$("#master")],["drums","DRUM BUS", $('[data-bus="drums"]')],["bass","BASS BUS", $('[data-bus="bass"]')],["audio","AUDIO BUS", $('[data-bus="audio"]')]];
+ busDefs.forEach(([key,label,source])=>{const card=busStrip(key,label,source);if(card)bank.append(card)});
+ count.textContent=fa(rs.length+busDefs.filter(x=>x[2]).length);
+ if(!rs.length){const empty=document.createElement("div");empty.className="lc-empty";empty.textContent="باس‌های اصلی آماده‌اند؛ با افزودن ترک صوتی، استریپ مستقل آن نیز به این میز اضافه می‌شود.";bank.append(empty);refreshTargets();return}
  rs.forEach((r,i)=>bank.append(strip(r,i)));refreshTargets();
 }
 function renderBuses(){
@@ -223,6 +237,10 @@ $("#lc-add").onclick=()=>$("#addtrack")?.click();$("#lc-refresh").onclick=()=>{r
 const observer=new MutationObserver(()=>{renderChannels();renderBuses();renderFx();renderRoute()});const trackRoot=$("#tracklist");if(trackRoot)observer.observe(trackRoot,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 document.addEventListener("input",e=>{if(e.target.matches(".track-title")){renderChannels();refreshTargets()}});
 renderChannels();renderBuses();renderMasterFx();renderFx();renderRoute();
-function tickMeters(){ $(".lc-strip").forEach(card=>{const meter=window.SaeidLiveAudioBridge?.getTrackMeter(card.dataset.trackName)||{rms:0,peak:0,reduction:0};const level=meter.rms||0;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.height=Math.round(level*100)+"%";const db=card.querySelector(".lc-db");if(db){const peak=meter.peak||0;const gr=card.querySelector(".lc-gr");db.textContent=peak>.0001?"PK "+(20*Math.log10(peak)).toFixed(1)+" dB":"PK −∞ dB";if(gr)gr.textContent="GR "+Math.abs(Math.min(0,meter.reduction||0)).toFixed(1)+" dB";db.classList.toggle("clip",peak>=.98)}});requestAnimationFrame(tickMeters)}
+function tickMeters(){
+ $(".lc-strip[data-track-name]").forEach(card=>{const meter=window.SaeidLiveAudioBridge?.getTrackMeter(card.dataset.trackName)||{rms:0,peak:0,reduction:0};const level=meter.rms||0;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.height=Math.round(level*100)+"%";const db=card.querySelector(".lc-db");if(db){const peak=meter.peak||0;const gr=card.querySelector(".lc-gr");db.textContent=peak>.0001?"PK "+(20*Math.log10(peak)).toFixed(1)+" dB":"PK −∞ dB";if(gr)gr.textContent="GR "+Math.abs(Math.min(0,meter.reduction||0)).toFixed(1)+" dB";db.classList.toggle("clip",peak>=.98)}});
+ $(".lc-strip[data-bus-key]").forEach(card=>{const key=card.dataset.busKey;const meter=key==="master"?window.SaeidLiveAudioBridge?.getMasterMeter?.():window.SaeidLiveAudioBridge?.getBusMeter?.(key);if(!meter)return;const bar=card.querySelector(".lc-meter i");if(bar)bar.style.height=Math.round((meter.rms||0)*100)+"%";const db=card.querySelector(".lc-db");if(db){const peak=meter.peak||0;db.textContent=peak>.0001?"PK "+(20*Math.log10(peak)).toFixed(1)+" dB":"PK −∞ dB";db.classList.toggle("clip",peak>=.98)}});
+ requestAnimationFrame(tickMeters)
+}
 requestAnimationFrame(tickMeters);
 })();
