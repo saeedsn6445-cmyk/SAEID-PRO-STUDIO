@@ -1,8 +1,8 @@
 {
   "name": "saeid-pro-studio",
-  "version": "10.40.0",
+  "version": "10.41.0",
   "private": true,
-  "description": "Saeed SN Pro Studio V10.40 - premium workstation with Iranian/Afghan modal harmony support",
+  "description": "Saeed SN Pro Studio V10.41 - premium workstation with Iranian/Afghan modal harmony support",
   "scripts": {
     "assets:sync": "node scripts/sync-web-assets.mjs",
     "cap:add:android": "npm run assets:sync && cap add android",
