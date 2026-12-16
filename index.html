@@ -212,7 +212,8 @@ button{border-radius:7px;border-color:#40536d;background:linear-gradient(180deg,
 footer{color:#71839b;letter-spacing:.1em}
 @media(max-width:850px){main{grid-template-columns:1fr;padding:9px}.side{position:static}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.step-pages{gap:4px}.step-page{min-width:31px;min-height:32px}#sequencer{grid-template-columns:78px repeat(16,minmax(30px,1fr));min-width:570px}.panel{padding:11px}}
 @media(max-width:390px){.brand h1{font-size:14px}.toolbar{width:100%}.transport{width:100%}.transport button{flex:1;min-width:0}.step-navigator{align-items:flex-start}.step-pages{width:100%}}
-</style></head>
+</style>  <link rel="stylesheet" href="studio-v11.css">
+</head>
 <body>
 <header><div class="brand"><div class="logo">SP</div><div><h1>SAEED SN PRO STUDIO</h1><small>استودیوی مستقل تولید، اجرا و میکس · V10.38</small></div></div>
 <div class="toolbar"><div class="transport"><button id="play" class="primary">▶ پخش</button><button id="stop">■ توقف</button><button id="record" class="danger">● ضبط</button></div><label>سرعت <input id="bpm" class="field" type="number" min="50" max="220" value="150"></label><label>لوپ <select id="loopBars" class="field"><option value="1">۱ میزان</option><option value="2">۲ میزان</option><option value="4" selected>۴ میزان</option><option value="8">۸ میزان</option><option value="16">۱۶ میزان · ۲۵۶ استپ</option></select></label><label>گام <select id="key"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B</option><option>F#</option><option>C#</option></select></label><button id="save">ذخیره پروژه</button><button id="load">بازکردن</button><button id="export" class="primary">خروجی WAV</button><button id="exportMidi">خروجی MIDI</button><input id="projectfile" type="file" accept=".json,application/json" hidden></div></header>
