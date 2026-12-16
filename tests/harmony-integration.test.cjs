@@ -13,7 +13,7 @@ assert.match(html, /harmonyBassMap,harmonyState/);
 assert.match(html, /harmonyBassMap=nextHarmonyBassMap/);
 assert.match(sync, /www\/src\/audio/);
 assert.match(sync, /studio-harmony-ui-v10-14\.js/);
-assert.match(sw, /saeid-pro-studio-v10-m40/);
+assert.match(sw, /saeid-pro-studio-v10-m41/);
 assert.match(sw, /studio-harmony-adapter-v10-14\.js/);
 console.log('PASS V10.14 harmony UI, live playback, MIDI/WAV export, project persistence, and offline asset wiring');
 
