@@ -1,0 +1,44 @@
+name: Android debug APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        run: npm ci
+      - name: Run project tests
+        run: npm test
+      - name: Prepare Android project
+        run: |
+          if [ ! -d android ]; then
+            npm run cap:add:android
+          else
+            npm run cap:sync:android
+          fi
+          npm run android:permission
+      - name: Build debug APK
+        run: npm run android:build:debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Saeed-SN-Pro-Studio-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
