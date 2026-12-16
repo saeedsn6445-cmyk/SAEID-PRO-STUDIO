@@ -160,3 +160,64 @@ footer{color:#818a96}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* V10.41 · Reference-matched studio dashboard */
+:root{--bg:#08090d;--panel:#11151c;--panel2:#1a202a;--line:#3a414c;--txt:#f5f1e8;--muted:#a9a49a;--cyan:#e5ad4c;--purple:#a98aee;--orange:#ffc45e;--red:#ef6470}
+body{background:radial-gradient(ellipse at 50% -18%,#63451f38,transparent 42%),radial-gradient(ellipse at 85% 50%,#26324625,transparent 38%),linear-gradient(145deg,#07090d,#11151b 55%,#080a0e);color:#f5f1e8}
+header{background:linear-gradient(180deg,#17191eF5,#090c11F7);border-bottom:1px solid #87602c;box-shadow:0 10px 32px #000b}
+.brand .logo{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe4a0,#c18a32 58%,#563817);border:1px solid #f4cb77;color:#1b1308;box-shadow:0 0 24px #d89c3b55}
+.brand h1{font-size:clamp(16px,1.8vw,22px);color:#fff7e7;letter-spacing:.06em}
+.brand small{color:#e0b768}
+.transport{background:#0b1017;border:1px solid #4d5663;border-radius:12px;padding:5px}
+.transport #play{background:radial-gradient(circle,#ffc95e,#a86a1d);color:#201506;border:1px solid #ffe2a1;box-shadow:0 0 20px #f4b64d77}
+.transport #record{background:linear-gradient(145deg,#9c293a,#401522);border-color:#d45a68}
+.toolbar .field,header select{border-color:#66502f}
+main{max-width:1900px}
+.side{background:#0d1219;border-color:#353d49}
+.panel{background:linear-gradient(155deg,#1b2028f5,#0e1219fc);border-color:#4a4b4b;box-shadow:0 12px 30px #0008,inset 0 1px #ffffff12}
+.panelhead h2{color:#f6d69b}
+.panelhead h2:before{background:linear-gradient(#ffe09a,#b77a29);box-shadow:0 0 12px #e6ad4d77}
+button.primary{background:linear-gradient(135deg,#d89a39,#ffcf70 52%,#9e6824);color:#211605;border-color:#ffdf9a}
+button.active{background:linear-gradient(145deg,#654820,#332718);border-color:#f1bd61;color:#ffe4ad}
+.pill{background:#392b19;color:#f6ca74;border-color:#88622f}
+.step.on{background:linear-gradient(145deg,#ffe08a,#c07b25);border-color:#fff0b7;box-shadow:0 0 14px #e4a43c88}
+.channel{background:linear-gradient(180deg,#252c36,#0c1118);border-color:#59616a;box-shadow:inset 0 1px #ffffff14,0 6px 16px #0008}
+.channel input,.controls input[type=range],.mini-control input{accent-color:#e4aa45}
+.meter{background:#090e14;border-color:#4a5560}
+.meter i{background:linear-gradient(0deg,#22b65b,#b3d64e 70%,#ffc64d)}
+.timeline-lane{background:repeating-linear-gradient(90deg,#0b1119 0,#0b1119 calc(12.5% - 1px),#4a5664 calc(12.5% - 1px),#4a5664 12.5%)}
+.audio-clip{background:linear-gradient(120deg,#9b531d,#d98b2f);border-color:#ffd17a}
+@media(min-width:1180px){
+ main{display:block;padding:14px 18px}
+ main>.side{display:none}
+ .content{display:grid;grid-template-columns:minmax(245px,.92fr) minmax(430px,1.48fr) minmax(270px,1fr);grid-template-areas:"mix timeline instruments" "mix beat instruments" "roll harmony automation";gap:12px;align-items:start}
+ #mixer{grid-area:mix}
+ #tracks{grid-area:timeline}
+ #beat{grid-area:beat}
+ #instruments{grid-area:instruments}
+ #roll{grid-area:roll}
+ #harmony{grid-area:harmony}
+ #automation{grid-area:automation}
+ #mixchannels{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #mixchannels .channel{min-height:180px;padding:9px}
+ #mixchannels .meter{height:92px}
+ #tracks .track{grid-template-columns:145px minmax(0,1fr)}
+ #tracks .timeline-ruler{grid-template-columns:145px 1fr}
+ #beat .sequencer{min-width:0;grid-template-columns:76px repeat(16,minmax(18px,1fr));gap:4px}
+ #beat .step{height:29px}
+ #beat .drum-sample-pads{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #instruments .inst-keyboard{min-height:210px}
+ #instruments .inst-key{min-width:22px}
+ #automation .auto-canvas{height:150px}
+}
+@media(min-width:1180px) and (max-width:1450px){
+ .content{grid-template-columns:minmax(220px,.85fr) minmax(360px,1.35fr) minmax(245px,.9fr)}
+ #mixchannels{grid-template-columns:1fr}
+ #beat .controls{gap:5px}
+}
+@media(max-width:1179px){
+ main{display:flex;flex-direction:column}
+ .side{display:block}
+ .content{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ #mixer,#tracks,#beat,#instruments,#roll,#harmony,#automation{grid-area:auto}
+}
