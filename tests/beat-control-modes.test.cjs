@@ -14,3 +14,11 @@ assert.match(html, /const bpmBefore=\$\("bpm"\)\.value,swingBefore=\$\("swing"\)
 assert.match(html, /\$\("bpm"\)\.value=bpmBefore;\$\("swing"\)\.value=swingBefore/);
 assert.match(html, /beatControlMode:\$\("beatControlMode"\)\.value/);
 console.log("PASS manual, semi-automatic preview/apply, and automatic beat workflows; tempo and swing remain user-controlled.");
+
+for (const style of ["drill","afghanDrill","persianDrill","darkDrill","melodicDrill","trap","darkTrap","melodicTrap","hardTrap","afroTrap","afro","afrodrill","afghanAfro","afropop","techno","industrialTechno","punk","trapRock","persianRap","afghanRap","modernHipHop","boombap"]) {
+  assert.match(html, new RegExp('value="' + style + '"'));
+}
+assert.match(html, /kind==="afghanDrill"/);
+assert.match(html, /kind==="darkTrap"/);
+assert.match(html, /kind==="industrialTechno"/);
+console.log("PASS expanded genre families: Drill, Trap, Afro, Rap/Hip-Hop, Techno and Punk.");
